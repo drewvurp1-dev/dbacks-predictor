@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hk-trip-v59';
+const CACHE_NAME = 'hk-trip-v60';
 const ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const ASSETS = [
   './day-10.html',
   './day-11.html',
   './calendar.html',
+  './before-you-go.html',
   './full-guide.html',
   './assets/shell.css?v=29',
   './assets/scrolly.css?v=31',

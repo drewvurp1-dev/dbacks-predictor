@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/app-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12101c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="HK → CQ">
+<title>Before You Go</title>
+<link rel="stylesheet" href="assets/shell.css?v=29">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-backdrop: #08080d; --bg: #100f17; --surface: #1a1922; --surface-2: #23222e;
+    --ink: #f4f2ec; --ink-dim: #9c98a8; --accent: #c9a24a;
+    --hk: #59d6d0; --mo: #d8b24a; --cn: #ff6b6b;
+  }
+  .byg-head { text-align: center; padding: 30px 22px 6px; }
+  .byg-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px; }
+  .byg-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 7vw, 2.1rem); text-transform: uppercase; }
+  .byg-lead { margin: 10px auto 0; max-width: 34ch; font-size: 13.5px; line-height: 1.55; color: var(--ink-dim); }
+
+  /* checklist */
+  .checklist { list-style: none; display: grid; gap: 8px; }
+  .checklist label { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; background: var(--surface); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; color: var(--ink-dim); cursor: pointer; }
+  .checklist strong { color: var(--ink); }
+  .checklist input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 6px; border: 2px solid var(--accent); display: grid; place-content: center; cursor: pointer; }
+  .checklist input::after { content: "✓"; font-weight: 800; font-size: 14px; color: #14131c; opacity: 0; }
+  .checklist input:checked { background: var(--accent); }
+  .checklist input:checked::after { opacity: 1; }
+  .checklist input:checked + span { text-decoration: line-through; opacity: .6; }
+  .check-count { margin-top: 10px; font-size: 12px; color: var(--ink-dim); text-align: right; }
+
+  /* apps */
+  .apps { display: grid; gap: 10px; }
+  .app { background: var(--surface-2); border-radius: 10px; padding: 12px 13px; font-size: 13px; line-height: 1.5; color: var(--ink-dim); }
+  .app strong { color: var(--ink); }
+  .app-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .app-name { color: var(--ink); font-weight: 700; font-size: 14.5px; }
+  .zh { font-weight: 600; color: var(--ink-dim); margin-left: 4px; }
+  .where { display: flex; gap: 4px; flex: none; }
+  .where i { font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; color: #14131c; }
+  .where .hk { background: var(--hk); } .where .mo { background: var(--mo); } .where .cn { background: var(--cn); }
+
+  /* phrases */
+  .phrases { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ph-note { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-dim); margin-bottom: 2px; }
+  .phrase { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; background: var(--surface-2); color: var(--ink); border: 1px solid transparent; border-radius: 10px; padding: 10px 11px; cursor: pointer; font: inherit; }
+  .phrase:active, .phrase:focus-visible { border-color: var(--accent); outline: none; }
+  .ph-zh { font-family: "PingFang SC", "PingFang HK", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 19px; font-weight: 700; line-height: 1.25; }
+  .ph-py { font-size: 12px; color: var(--accent); }
+  .ph-en { font-size: 12px; color: var(--ink-dim); line-height: 1.35; }
+  .ph-big { position: fixed; inset: 0; z-index: 100; background: #fbfaf6; color: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; cursor: pointer; }
+  .ph-big[hidden] { display: none; }
+  .ph-big-zh { font-family: "PingFang SC", "PingFang HK", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-weight: 800; font-size: clamp(2.6rem, 15vw, 6rem); line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; line-break: strict; }
+  .ph-big-py { font-size: clamp(1.2rem, 6vw, 1.8rem); color: #8a6a12; }
+  .ph-big-en { font-size: 1rem; color: #555; }
+  .ph-big-hint { position: absolute; bottom: calc(24px + env(safe-area-inset-bottom)); font-size: 12px; color: #999; }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Trip navigation">
+    <div class="drawer-head">
+      <h2>Hong Kong → Chongqing</h2>
+      <p>DEC 25 – JAN 4 · PARTY OF 9</p>
+    </div>
+    <nav>
+      <a href="index.html"><span class="d-num">◆</span><span>Trip overview<span class="d-sub">Logistics, entry, budget</span></span></a>
+      <a href="calendar.html"><span class="d-num">▦</span><span>Trip calendar<span class="d-sub">All 11 days at a glance</span></span></a>
+      <a href="before-you-go.html" aria-current="page"><span class="d-num">✓</span><span>Before you go<span class="d-sub">Apps, phrases, first-timer tips</span></span></a>
+      <a href="day-1.html"><span class="d-num">25</span><span>Pearl of the Orient<span class="d-sub">Arrive Hong Kong</span></span></a>
+      <a href="day-2.html"><span class="d-num">26</span><span>Plus-Sized Park Hoppers<span class="d-sub">Disneyland · Big Buddha</span></span></a>
+      <a href="day-3.html"><span class="d-num">27</span><span>Lucky Bankers vs. Evil Dealers<span class="d-sub">Macao</span></span></a>
+      <a href="day-4.html"><span class="d-num">28</span><span>The Gang Travels 200+ MPH<span class="d-sub">Bullet train to Guilin</span></span></a>
+      <a href="day-5.html"><span class="d-num">29</span><span>Ten Thousand Peaks<span class="d-sub">Boat tour &amp; hiking · Guilin</span></span></a>
+      <a href="day-6.html"><span class="d-num">30</span><span>Silver Snake to the Cyberpunk City<span class="d-sub">On to Chongqing</span></span></a>
+      <a href="day-7.html"><span class="d-num">31</span><span>Hot Pot &amp; the Drone Show<span class="d-sub">NYE · Jiangtan Park</span></span></a>
+      <a href="day-8.html"><span class="d-num">1</span><span>New Year, Old Town<span class="d-sub">Ciqikou · Hongyadong</span></span></a>
+      <a href="day-9.html"><span class="d-num">2</span><span>Pandas &amp; the Printing Press<span class="d-sub">Zoo · Eling Park</span></span></a>
+      <a href="day-10.html"><span class="d-num">3</span><span>Cut from the Same Cloth<span class="d-sub">Suits · Three Gorges Museum</span></span></a>
+      <a href="day-11.html"><span class="d-num">4</span><span>Standby for Takeoff<span class="d-sub">Getaway day</span></span></a>
+      <div class="nav-sep">Reference</div>
+      <a href="full-guide.html"><span class="d-num">≡</span><span>Full printable guide<span class="d-sub">Getting there · rail · tips · budget</span></span></a>
+    </nav>
+  </aside>
+
+  <header class="appbar">
+    <button class="navbtn" id="navToggle" aria-label="Open trip menu" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="appbar-title"><a href="index.html">Hong Kong · Chongqing</a></div>
+    <span class="appbar-chip">Dec 25–Jan 4</span>
+  </header>
+
+  <section class="byg-head">
+    <div class="byg-eyebrow">First time in China? Start here</div>
+    <h1 class="byg-title">Before You Go</h1>
+    <p class="byg-lead">The checklist, the apps, and the handful of words that make the mainland easy. Hong Kong and Macao are simple; Guilin and Chongqing reward a little prep.</p>
+  </section>
+
+  <main class="wrap">
+
+    <!-- ── CHECKLIST ─────────────────────────────────────────────── -->
+    <div class="block">
+      <h2>The checklist</h2>
+      <p class="lead">Tick things off as you go — this phone remembers your ticks.</p>
+      <ul class="checklist" id="checklist">
+        <li><label><input type="checkbox" data-k="passport"><span><strong>Passport</strong> valid 6+ months past Jan 4, with blank pages. You'll need it for hotels, trains and some sights on the mainland — carry it daily there.</span></label></li>
+        <li><label><input type="checkbox" data-k="entry"><span><strong>Mainland entry decided</strong> — 240-hour visa-free transit or a tourist visa. <a href="full-guide.html#tips">Read the conditions →</a></span></label></li>
+        <li><label><input type="checkbox" data-k="exit"><span><strong>Exit flight booked</strong> (CKG on Jan 4) — the transit rule needs a confirmed onward ticket out of the mainland.</span></label></li>
+        <li><label><input type="checkbox" data-k="trains"><span><strong>Train tickets</strong> for HK → Guilin and Guilin → Chongqing, booked the day the 15-day sales window opens.</span></label></li>
+        <li><label><input type="checkbox" data-k="pay"><span><strong>Alipay + WeChat Pay</strong> installed, Visa/Mastercard linked, and a small test payment made.</span></label></li>
+        <li><label><input type="checkbox" data-k="vpn"><span><strong>VPN or roaming eSIM</strong> installed and tested at home — you often can't download one once you're inside.</span></label></li>
+        <li><label><input type="checkbox" data-k="offline"><span><strong>Offline packs</strong> downloaded: Chinese for your translate app, and maps for Guilin and Chongqing.</span></label></li>
+        <li><label><input type="checkbox" data-k="octopus"><span><strong>Octopus card</strong> added to your phone wallet for Hong Kong transit.</span></label></li>
+        <li><label><input type="checkbox" data-k="bank"><span><strong>Bank told</strong> you'll be in Hong Kong, Macao and China, so cards don't get frozen.</span></label></li>
+        <li><label><input type="checkbox" data-k="cash"><span><strong>Cash backup</strong> — ¥500–1,000 per person for small vendors and the odd place that won't take your app.</span></label></li>
+        <li><label><input type="checkbox" data-k="hotels"><span><strong>Hotel names and addresses in Chinese</strong> screenshotted from your bookings, to show taxi drivers.</span></label></li>
+        <li><label><input type="checkbox" data-k="maps"><span><strong>Each day's map opened once on Wi-Fi</strong> in this guide, so the maps and metro lines work offline.</span></label></li>
+        <li><label><input type="checkbox" data-k="gear"><span><strong>Universal adapter + power bank.</strong> Travel insurance sorted.</span></label></li>
+      </ul>
+      <p class="check-count" id="checkCount" aria-live="polite"></p>
+    </div>
+
+    <!-- ── APPS ──────────────────────────────────────────────────── -->
+    <div class="block">
+      <h2>Apps to download</h2>
+      <p class="lead">Install these at home. Badges show where each one matters.</p>
+
+      <details class="card" open>
+        <summary>Pay &amp; get around<span class="card-sub">The mainland runs on your phone</span></summary>
+        <div class="card-body apps">
+          <div class="app"><div class="app-top"><span class="app-name">Alipay <span class="zh">支付宝</span></span><span class="where"><i class="cn">China</i></span></div>
+            How you pay for almost everything on the mainland — food, taxis, tickets, the metro. Link a Visa or Mastercard before you leave. It also has DiDi and metro QR codes built in.</div>
+          <div class="app"><div class="app-top"><span class="app-name">WeChat <span class="zh">微信</span></span><span class="where"><i class="cn">China</i></span></div>
+            Messaging plus WeChat Pay, the other half of mainland payments. Many restaurants have you order by scanning a QR code at the table.</div>
+          <div class="app"><div class="app-top"><span class="app-name">DiDi</span><span class="where"><i class="cn">China</i></span></div>
+            The mainland's Uber, with an English app. Shows the driver your destination, so no talking needed. Order two cars for nine people.</div>
+          <div class="app"><div class="app-top"><span class="app-name">Octopus</span><span class="where"><i class="hk">HK</i></span></div>
+            Hong Kong's transit card, added to your phone wallet. Works on the MTR, Star Ferry, trams, buses and in convenience stores.</div>
+          <div class="app"><div class="app-top"><span class="app-name">MTR Mobile</span><span class="where"><i class="hk">HK</i></span></div>
+            Hong Kong's official metro app: journey planner, exits, and live service status.</div>
+          <div class="app"><div class="app-top"><span class="app-name">Trip.com</span><span class="where"><i class="hk">HK</i><i class="cn">China</i></span></div>
+            Trains, hotels and attraction tickets in English. The easiest way to book the high-speed rail legs.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Maps, words &amp; internet<span class="card-sub">Google doesn't work on the mainland</span></summary>
+        <div class="card-body apps">
+          <div class="app"><div class="app-top"><span class="app-name">Amap <span class="zh">高德地图</span></span><span class="where"><i class="cn">China</i></span></div>
+            The best map on the mainland, with an English mode. Apple Maps also works there; Google Maps doesn't.</div>
+          <div class="app"><div class="app-top"><span class="app-name">Google Maps</span><span class="where"><i class="hk">HK</i><i class="mo">Macao</i></span></div>
+            Perfect in Hong Kong and Macao. Download offline areas too, for spots with weak signal.</div>
+          <div class="app"><div class="app-top"><span class="app-name">A translate app</span><span class="where"><i class="hk">HK</i><i class="cn">China</i></span></div>
+            Apple Translate or Google Translate with the <strong>offline Chinese pack downloaded</strong>. The camera mode reads menus and signs. Google needs a VPN on the mainland; Apple doesn't.</div>
+          <div class="app"><div class="app-top"><span class="app-name">Pleco</span><span class="where"><i class="cn">China</i></span></div>
+            A free Chinese dictionary. Handy for a single word on a menu.</div>
+          <div class="app"><div class="app-top"><span class="app-name">VPN or roaming eSIM</span><span class="where"><i class="cn">China</i></span></div>
+            Instagram, WhatsApp, Gmail and Google are blocked on the mainland. A VPN gets around that, and so does a roaming eSIM on a Hong Kong or regional plan (Airalo, Nomad, etc.), because its data leaves the country before it hits the internet. Set it up and test it <strong>at home</strong>.</div>
+        </div>
+      </details>
+    </div>
+
+    <!-- ── PHRASES ───────────────────────────────────────────────── -->
+    <div class="block">
+      <h2>Say it in Chinese</h2>
+      <p class="lead">Tap any phrase to show it big — hold the phone up to a waiter or driver. Tones matter, so showing often beats saying.</p>
+
+      <details class="card" open>
+        <summary>Mandarin<span class="card-sub">Guilin &amp; Chongqing · simplified characters</span></summary>
+        <div class="card-body phrases">
+          <button class="phrase" type="button"><span class="ph-zh">你好</span><span class="ph-py">nǐ hǎo</span><span class="ph-en">Hello</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">谢谢</span><span class="ph-py">xièxie</span><span class="ph-en">Thank you</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">不好意思</span><span class="ph-py">bù hǎo yìsi</span><span class="ph-en">Excuse me / sorry</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">多少钱？</span><span class="ph-py">duōshao qián?</span><span class="ph-en">How much?</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">我要这个</span><span class="ph-py">wǒ yào zhège</span><span class="ph-en">I'd like this one</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">我们九个人</span><span class="ph-py">wǒmen jiǔ gè rén</span><span class="ph-en">There are nine of us</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">不要辣</span><span class="ph-py">bú yào là</span><span class="ph-en">Not spicy</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">微辣</span><span class="ph-py">wēi là</span><span class="ph-en">Just a little spicy</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">买单</span><span class="ph-py">mǎidān</span><span class="ph-en">The bill, please</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">可以用支付宝吗？</span><span class="ph-py">kěyǐ yòng Zhīfùbǎo ma?</span><span class="ph-en">Can I pay with Alipay?</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">洗手间在哪里？</span><span class="ph-py">xǐshǒujiān zài nǎlǐ?</span><span class="ph-en">Where's the restroom?</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">请带我去这里</span><span class="ph-py">qǐng dài wǒ qù zhèlǐ</span><span class="ph-en">Please take me here (show the address)</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">听不懂</span><span class="ph-py">tīng bu dǒng</span><span class="ph-en">I don't understand</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">好吃！</span><span class="ph-py">hǎochī!</span><span class="ph-en">Delicious!</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">干杯！</span><span class="ph-py">gānbēi!</span><span class="ph-en">Cheers!</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">新年快乐！</span><span class="ph-py">xīnnián kuàilè!</span><span class="ph-en">Happy New Year!</span></button>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Cantonese<span class="card-sub">Hong Kong &amp; Macao · traditional characters</span></summary>
+        <div class="card-body phrases">
+          <p class="ph-note">English works almost everywhere in Hong Kong, so these are bonus points. The sound-it-out spelling is in brackets.</p>
+          <button class="phrase" type="button"><span class="ph-zh">唔該</span><span class="ph-py">m̀h gōi (“mm-goy”)</span><span class="ph-en">Thanks / excuse me — for service</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">多謝</span><span class="ph-py">dō jeh (“daw-jeh”)</span><span class="ph-en">Thank you — for a gift</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">唔好意思</span><span class="ph-py">m̀h hóu yi sī (“mm-ho-yee-see”)</span><span class="ph-en">Sorry / excuse me</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">幾多錢？</span><span class="ph-py">géi dō chín? (“gay-daw-cheen”)</span><span class="ph-en">How much?</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">埋單</span><span class="ph-py">màaih dāan (“my-dahn”)</span><span class="ph-en">The bill, please</span></button>
+          <button class="phrase" type="button"><span class="ph-zh">好食！</span><span class="ph-py">hóu sihk (“ho-sik”)</span><span class="ph-en">Delicious!</span></button>
+        </div>
+      </details>
+    </div>
+
+    <!-- ── TIPS ──────────────────────────────────────────────────── -->
+    <div class="block">
+      <h2>First-timer tips</h2>
+
+      <details class="card">
+        <summary>Money<span class="card-sub">Three currencies, two ways to pay</span></summary>
+        <div class="card-body">
+          <div class="stop"><span class="stop-name">Mainland: phone first</span>Alipay and WeChat Pay for everything; foreign cards are often refused. Keep some yuan (¥) cash as a backup.</div>
+          <div class="stop"><span class="stop-name">Hong Kong &amp; Macao: cards are fine</span>Contactless Visa/Mastercard and Apple Pay work almost everywhere. Hong Kong dollars are accepted in Macao at par, so you don't need patacas.</div>
+          <div class="stop"><span class="stop-name">Tipping</span>Not expected anywhere on this trip. Hong Kong restaurants usually add a 10% service charge to the bill.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Phone &amp; internet<span class="card-sub">The Great Firewall is mainland-only</span></summary>
+        <div class="card-body">
+          <div class="stop"><span class="stop-name">What's blocked</span>Google (Search, Maps, Gmail, Photos), Instagram, WhatsApp, Facebook and X on the mainland. Hong Kong and Macao are fully open.</div>
+          <div class="stop"><span class="stop-name">Group chat</span>Set up a WeChat group for the nine of you before you go — it keeps working on the mainland without a VPN.</div>
+          <div class="stop"><span class="stop-name">Power</span>Phones run hot on maps and payments all day. Carry a power bank.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Plugs, time &amp; toilets<span class="card-sub">The small stuff</span></summary>
+        <div class="card-body">
+          <div class="stop"><span class="stop-name">Plugs</span>Hong Kong and Macao use UK-style three-pin plugs (type G); the mainland uses types A, I and C. Bring a universal adapter. Phone and laptop chargers handle the 220 V.</div>
+          <div class="stop"><span class="stop-name">Time zone</span>All of China and Hong Kong are on one time zone (UTC+8): 15 hours ahead of Phoenix and 14 ahead of Chicago in winter.</div>
+          <div class="stop"><span class="stop-name">Toilets</span>Outside hotels and malls, expect squat toilets and no paper. Carry tissues and hand sanitizer.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Health &amp; safety<span class="card-sub">Save these numbers</span></summary>
+        <div class="card-body">
+          <div class="stop"><span class="stop-name">Emergency numbers</span>Hong Kong &amp; Macao: <strong>999</strong>. Mainland: <strong>110</strong> police, <strong>120</strong> ambulance, <strong>119</strong> fire.</div>
+          <div class="stop"><span class="stop-name">Water</span>Don't drink tap water on the mainland. Hotels provide bottled water or a kettle.</div>
+          <div class="stop"><span class="stop-name">US consulates</span>Chengdu covers Chongqing; Guangzhou covers Guangxi (Guilin). Hong Kong has its own consulate general.</div>
+          <div class="stop"><span class="stop-name">Crowds</span>New Year's Eve in Chongqing draws huge crowds. Agree a meeting point and make sure everyone has the hotel address saved.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Etiquette<span class="card-sub">Easy wins</span></summary>
+        <div class="card-body">
+          <div class="stop"><span class="stop-name">At the table</span>Dishes are shared. Don't stand chopsticks upright in a bowl of rice. Hot water or tea arrives by default.</div>
+          <div class="stop"><span class="stop-name">Markets</span>Haggling is normal at night markets like Temple Street, but not in shops with fixed prices.</div>
+          <div class="stop"><span class="stop-name">Photos</span>Locals may ask for a photo with you, especially outside the big cities. A smile and a "no thanks" is fine either way.</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="block">
+      <p class="miniList">More detail on entry rules, money and packing is in the <a href="full-guide.html#tips">printable guide → Tips</a>.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    Hong Kong · Macao · Guilin · Chongqing<br>Rules and apps change — re-check entry requirements in December.
+  </footer>
+
+  <!-- tap-to-show overlay for phrases -->
+  <div class="ph-big" id="phBig" hidden>
+    <div class="ph-big-zh" id="phBigZh"></div>
+    <div class="ph-big-py" id="phBigPy"></div>
+    <div class="ph-big-en" id="phBigEn"></div>
+    <div class="ph-big-hint">Tap anywhere to close</div>
+  </div>
+
+</div>
+<script src="assets/shell.js?v=29"></script>
+<script>
+/* checklist: remembered on this phone only */
+(function () {
+  var KEY = 'byg-checklist-v1', state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  var boxes = document.querySelectorAll('#checklist input[type=checkbox]');
+  var out = document.getElementById('checkCount');
+  function count() {
+    var n = 0; for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) n++;
+    out.textContent = n + ' of ' + boxes.length + ' done';
+  }
+  for (var i = 0; i < boxes.length; i++) {
+    boxes[i].checked = !!state[boxes[i].getAttribute('data-k')];
+    boxes[i].addEventListener('change', function () {
+      state[this.getAttribute('data-k')] = this.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+      count();
+    });
+  }
+  count();
+})();
+
+/* phrases: tap to show full-screen for a waiter or driver */
+(function () {
+  var big = document.getElementById('phBig');
+  var zh = document.getElementById('phBigZh'), py = document.getElementById('phBigPy'), en = document.getElementById('phBigEn');
+  var last = null;
+  document.addEventListener('click', function (e) {
+    var p = e.target.closest && e.target.closest('.phrase');
+    if (p) {
+      zh.textContent = p.querySelector('.ph-zh').textContent;
+      py.textContent = p.querySelector('.ph-py').textContent;
+      en.textContent = p.querySelector('.ph-en').textContent;
+      big.hidden = false; last = p;
+      return;
+    }
+    if (!big.hidden && big.contains(e.target)) { big.hidden = true; if (last) last.focus(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !big.hidden) { big.hidden = true; if (last) last.focus(); }
+  });
+})();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(function (err) { console.log('Service Worker registration failed:', err); });
+}
+</script>
+</body>
+</html>
