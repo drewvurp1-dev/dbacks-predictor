@@ -67,6 +67,14 @@
   .ph-note { font-size: 14px; }
   .check-count { font-size: 13px; }
 
+  /* weather strip + packing lists */
+  .wx { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 16px; }
+  .wx-c { background: var(--surface); border-radius: 12px; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; text-align: center; font-size: 12.5px; line-height: 1.35; color: var(--ink-dim); }
+  .wx-c b { color: var(--ink); font-size: 13px; }
+  .wx-t { font-family: var(--font-display); font-weight: 800; font-size: 19px; color: var(--accent); }
+  #packlist .card-body { padding-top: 12px; }
+  #packlist .checklist label { background: var(--surface-2); }
+
   /* platform switch */
   .plat { display: inline-flex; background: var(--surface); border-radius: 999px; padding: 4px; margin: 2px 0 16px; }
   .plat-btn { font: 700 14px/1 var(--font-body, system-ui, sans-serif); color: var(--ink-dim); background: none; border: 0; padding: 10px 20px; border-radius: 999px; cursor: pointer; }
@@ -158,7 +166,7 @@
   <section class="byg-head">
     <div class="byg-eyebrow">First time in China? Start here</div>
     <h1 class="byg-title">Before You Go</h1>
-    <p class="byg-lead">The checklist, the apps, and the handful of words that make the mainland easy. Hong Kong and Macao are simple; Guilin and Chongqing reward a little prep.</p>
+    <p class="byg-lead">The checklist, what to pack, the apps, and the handful of words that make the mainland easy. Hong Kong and Macao are simple; Guilin and Chongqing reward a little prep.</p>
   </section>
 
   <main class="wrap">
@@ -183,6 +191,83 @@
         <li><label><input type="checkbox" data-k="gear"><span><strong>Universal adapter + power bank.</strong> Travel insurance sorted.</span></label></li>
       </ul>
       <p class="check-count" id="checkCount" aria-live="polite"></p>
+    </div>
+
+    <!-- ── WHAT TO PACK ──────────────────────────────────────────── -->
+    <div class="block" id="pack">
+      <h2>What to pack</h2>
+      <p class="lead">Late December to early January. Roughly what to expect:</p>
+      <div class="wx">
+        <div class="wx-c"><b>Hong Kong &amp; Macao</b><span class="wx-t">15–20°C</span><span>Mild, humid, light rain possible</span></div>
+        <div class="wx-c"><b>Guilin</b><span class="wx-t">5–12°C</span><span>Cold, damp, often misty</span></div>
+        <div class="wx-c"><b>Chongqing</b><span class="wx-t">6–12°C</span><span>Foggy and overcast, rarely freezing</span></div>
+      </div>
+      <div id="packlist">
+        <details class="card" open>
+          <summary>Clothes<span class="card-sub">Layers beat bulk: about 15–20°C in Hong Kong, 5–12°C in Guilin and Chongqing.</span></summary>
+          <div class="card-body">
+            <ul class="checklist">
+            <li><label><input type="checkbox" data-k="pack-layers"><span><strong>Layers.</strong> T-shirts or long sleeves, plus a warm mid-layer such as a fleece or sweater.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-coat"><span><strong>A warm coat.</strong> Guilin and Chongqing are cold and damp, and Chongqing is foggy. A packable puffer works well.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-rain"><span><strong>Rain shell or compact umbrella.</strong> Light drizzle is common in Hong Kong and Chongqing.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-shoes"><span><strong>Broken-in walking shoes.</strong> Stairs and hills everywhere: the Peak, Shibati, Hongyadong. Don't bring new shoes.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-grip"><span><strong>Grippy, water-resistant shoes.</strong> Chongqing has wet stone steps. Your walking shoes may do if they have good tread.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-smart"><span><strong>One smart-casual outfit.</strong> Macao's casinos and nicer restaurants prefer it (no beachwear), and so does Sha Tin if you go.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-socks"><span><strong>Extra socks and underwear.</strong> Pack for about a week and wash once rather than carrying 11 days of clothes.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-wintry"><span><strong>Light hat, gloves or scarf (optional).</strong> Handy for cold evenings in Guilin and Chongqing.</span></label></li>
+            </ul>
+          </div>
+        </details>
+        <details class="card">
+          <summary>Documents &amp; money<span class="card-sub">Keep copies in two places: one on your phone, one on paper.</span></summary>
+          <div class="card-body">
+            <ul class="checklist">
+            <li><label><input type="checkbox" data-k="pack-pp"><span><strong>Passport, plus a photo of its photo page,</strong> saved offline and in the cloud.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-onward"><span><strong>Printed exit flight confirmation.</strong> The mainland transit rule needs proof of onward travel, so have a paper copy as well as the app.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-tix"><span><strong>Train tickets and hotel bookings,</strong> with the hotel names and addresses in Chinese, printed or screenshotted.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-cards"><span><strong>Two cards in different bags,</strong> plus ¥500–1,000 cash, some Hong Kong dollars, and a few small bills.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-ins"><span><strong>Travel insurance details.</strong> Keep the policy number and the emergency phone line on your phone.</span></label></li>
+            </ul>
+          </div>
+        </details>
+        <details class="card">
+          <summary>Phone &amp; electronics<span class="card-sub">Hotel outlets can be scarce, and your phone runs maps and payments all day.</span></summary>
+          <div class="card-body">
+            <ul class="checklist">
+            <li><label><input type="checkbox" data-k="pack-adapter"><span><strong>Universal adapter.</strong> Hong Kong and Macao use UK-style type G; the mainland uses A, I and C.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-bank"><span><strong>Power bank, in your carry-on only.</strong> Make sure its capacity is printed on it. China has tightened its rules for power banks on flights, so check your airline's current rule before Jan 4.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-usb"><span><strong>A charger with several USB ports,</strong> so one outlet charges your phone, power bank and earbuds.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-cable"><span><strong>Spare charging cable.</strong> </span></label></li>
+            <li><label><input type="checkbox" data-k="pack-ear"><span><strong>Earbuds or headphones,</strong> plus offline music, shows or books for the roughly 4-hour train legs.</span></label></li>
+            </ul>
+          </div>
+        </details>
+        <details class="card">
+          <summary>Health &amp; toiletries<span class="card-sub">Most things are easy to buy in the cities, but not your prescriptions.</span></summary>
+          <div class="card-body">
+            <ul class="checklist">
+            <li><label><input type="checkbox" data-k="pack-meds"><span><strong>Prescription medicines in their original bottles,</strong> with a few spare days. Some medicines are restricted in China, so check yours first.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-tissue"><span><strong>Tissues and hand sanitizer.</strong> Public toilets outside hotels and malls are often squat-style with no paper.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-stomach"><span><strong>Stomach basics:</strong> antacid, anti-diarrheal and rehydration salts. Málà hot pot is genuinely spicy.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-pain"><span><strong>Pain reliever, cold medicine, and blister plasters.</strong> There is a lot of walking.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-skin"><span><strong>Lip balm and moisturizer.</strong> Heated hotel rooms and cold air dry you out.</span></label></li>
+            </ul>
+          </div>
+        </details>
+        <details class="card">
+          <summary>Bags &amp; day-to-day<span class="card-sub">You'll lift your bags onto trains and up stairs, so aim for one carry-on-size bag each.</span></summary>
+          <div class="card-body">
+            <ul class="checklist">
+            <li><label><input type="checkbox" data-k="pack-daypack"><span><strong>A small daypack with zippers,</strong> for crowds on New Year's Eve and at night markets.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-bottle"><span><strong>Reusable water bottle.</strong> Don't drink tap water on the mainland; hotels give bottled or hot water.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-tote"><span><strong>Foldable tote or spare space</strong> for the suits in Chongqing and any souvenirs.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-pen"><span><strong>A pen</strong> for arrival cards and forms.</span></label></li>
+            <li><label><input type="checkbox" data-k="pack-standby"><span><strong>Carry-on essentials.</strong> Most of the group flies standby, so keep medicines, chargers, a change of clothes and anything fragile in your carry-on.</span></label></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+      <p class="check-count" id="packCount" aria-live="polite"></p>
     </div>
 
     <!-- ── APPS ──────────────────────────────────────────────────── -->
@@ -407,15 +492,20 @@
 </div>
 <script src="assets/shell.js?v=29"></script>
 <script>
-/* checklist: remembered on this phone only */
+/* checklists (trip checklist + packing lists): remembered on this phone only */
 (function () {
   var KEY = 'byg-checklist-v1', state = {};
   try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
-  var boxes = document.querySelectorAll('#checklist input[type=checkbox]');
-  var out = document.getElementById('checkCount');
+  var boxes = document.querySelectorAll('input[type=checkbox][data-k]');
+  var lists = [['checklist', 'checkCount'], ['packlist', 'packCount']];
   function count() {
-    var n = 0; for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) n++;
-    out.textContent = n + ' of ' + boxes.length + ' done';
+    for (var l = 0; l < lists.length; l++) {
+      var root = document.getElementById(lists[l][0]), out = document.getElementById(lists[l][1]);
+      if (!root || !out) continue;
+      var all = root.querySelectorAll('input[type=checkbox]'), n = 0;
+      for (var i = 0; i < all.length; i++) if (all[i].checked) n++;
+      out.textContent = n + ' of ' + all.length + ' done';
+    }
   }
   for (var i = 0; i < boxes.length; i++) {
     boxes[i].checked = !!state[boxes[i].getAttribute('data-k')];
@@ -427,7 +517,6 @@
   }
   count();
 })();
-
 
 /* platform switch (iPhone / Android): changes icon shapes and which apps show */
 (function () {
