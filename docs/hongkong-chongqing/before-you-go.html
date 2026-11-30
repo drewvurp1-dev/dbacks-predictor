@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-plat="ios">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -55,6 +55,59 @@
   .ph-zh { font-family: "PingFang SC", "PingFang HK", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 19px; font-weight: 700; line-height: 1.25; }
   .ph-py { font-size: 12px; color: var(--accent); }
   .ph-en { font-size: 12px; color: var(--ink-dim); line-height: 1.35; }
+
+  /* readability: larger text, stronger contrast than the shared dim grey */
+  :root { --ink-dim: #bdb9c9; }
+  .byg-lead { font-size: 15px; }
+  .block > .lead { font-size: 15px; line-height: 1.6; }
+  .checklist label { font-size: 15px; line-height: 1.55; color: #c9c5d4; }
+  .card-body .stop { font-size: 15px; line-height: 1.6; }
+  .ph-en, .ph-py { font-size: 13.5px; }
+  .ph-zh { font-size: 21px; }
+  .ph-note { font-size: 14px; }
+  .check-count { font-size: 13px; }
+
+  /* platform switch */
+  .plat { display: inline-flex; background: var(--surface); border-radius: 999px; padding: 4px; margin: 2px 0 16px; }
+  .plat-btn { font: 700 14px/1 var(--font-body, system-ui, sans-serif); color: var(--ink-dim); background: none; border: 0; padding: 10px 20px; border-radius: 999px; cursor: pointer; }
+  .plat-btn[aria-pressed="true"] { background: var(--accent); color: #14131c; }
+  [data-plat="ios"] .p-and, [data-plat="android"] .p-ios { display: none !important; }
+
+  /* icons: iPhone = rounded square, Android = circle */
+  .ico { --r: 22%; flex: none; width: 56px; height: 56px; border-radius: var(--r); display: grid; place-items: center; color: #fff; font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", var(--font-body, system-ui, sans-serif); box-shadow: 0 2px 6px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.12); }
+  [data-plat="android"] .ico { --r: 50%; }
+  .ico b { font-size: 27px; font-weight: 800; line-height: 1; }
+  .ico b.sm { font-size: 15px; letter-spacing: .02em; }
+  .ico-alipay { background: #1677ff; } .ico-wechat { background: #07c160; } .ico-didi { background: #ff7a00; }
+  .ico-octopus { background: #e8730c; } .ico-mtr { background: #c8102e; } .ico-trip { background: #287dfa; }
+  .ico-amap { background: #1a6ef5; } .ico-gmaps { background: #fff; } .ico-translate { background: #4285f4; }
+  .ico-pleco { background: #2f6d4f; } .ico-vpn { background: #3a4a63; }
+
+  /* home-screen preview */
+  .homescreen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 6px; background: linear-gradient(160deg, #2a2540, #14202e); border-radius: 22px; padding: 22px 12px 18px; }
+  .hs-app { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #f4f2ec; min-width: 0; }
+  .hs-app .ico { width: 58px; height: 58px; }
+  .hs-name { font-size: 12px; font-weight: 600; text-align: center; line-height: 1.2; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .ico-note { font-size: 12.5px; color: var(--ink-dim); margin: 8px 2px 4px; }
+
+  /* app list */
+  .ap-group { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 26px 2px 10px; }
+  .appd { background: var(--surface); border-radius: 16px; margin-bottom: 10px; scroll-margin-top: calc(var(--appbar-h, 54px) + 12px); }
+  .appd > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+  .appd > summary::-webkit-details-marker { display: none; }
+  .appd > summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); margin: 0 4px 3px 2px; transition: transform .2s; }
+  .appd[open] > summary::after { transform: rotate(225deg); margin-top: 6px; }
+  .ap-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .ap-name { font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .ap-short { font-size: 14px; color: var(--ink-dim); line-height: 1.4; }
+  .ap-body .use { font-size: 13.5px; color: var(--ink-dim); margin-top: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ap-body .use .where i { font-size: 11px; padding: 3px 9px; }
+  .ap-body { padding: 2px 18px 18px 18px; border-top: 1px solid rgba(255,255,255,.08); }
+  .ap-body p { font-size: 15px; line-height: 1.65; color: #d1cdda; margin-top: 12px; }
+  .ap-body strong { color: var(--ink); }
+  .ap-body .get { font-size: 13.5px; color: var(--ink-dim); }
+  .appd:target > summary { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 16px; }
+
   .ph-big { position: fixed; inset: 0; z-index: 100; background: #fbfaf6; color: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; cursor: pointer; }
   .ph-big[hidden] { display: none; }
   .ph-big-zh { font-family: "PingFang SC", "PingFang HK", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-weight: 800; font-size: clamp(2.6rem, 15vw, 6rem); line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; line-break: strict; }
@@ -133,43 +186,97 @@
     <!-- ── APPS ──────────────────────────────────────────────────── -->
     <div class="block">
       <h2>Apps to download</h2>
-      <p class="lead">Install these at home. Badges show where each one matters.</p>
+      <p class="lead">Install these at home. Pick your phone, tap an icon to jump to its details, or open any app below.</p>
 
-      <details class="card" open>
-        <summary>Pay &amp; get around<span class="card-sub">The mainland runs on your phone</span></summary>
-        <div class="card-body apps">
-          <div class="app"><div class="app-top"><span class="app-name">Alipay <span class="zh">支付宝</span></span><span class="where"><i class="cn">China</i></span></div>
-            How you pay for almost everything on the mainland — food, taxis, tickets, the metro. Link a Visa or Mastercard before you leave. It also has DiDi and metro QR codes built in.</div>
-          <div class="app"><div class="app-top"><span class="app-name">WeChat <span class="zh">微信</span></span><span class="where"><i class="cn">China</i></span></div>
-            Messaging plus WeChat Pay, the other half of mainland payments. Many restaurants have you order by scanning a QR code at the table.</div>
-          <div class="app"><div class="app-top"><span class="app-name">DiDi</span><span class="where"><i class="cn">China</i></span></div>
-            The mainland's Uber, with an English app. Shows the driver your destination, so no talking needed. Order two cars for nine people.</div>
-          <div class="app"><div class="app-top"><span class="app-name">Octopus for Tourists</span><span class="where"><i class="hk">HK</i></span></div>
-            Get <strong>Octopus for Tourists</strong>, not the plain "Octopus" app (that's for Hong Kong residents and needs a Hong Kong card). It puts an Octopus in your iPhone Wallet, topped up with a US Visa or Mastercard through Apple Pay. It works on the MTR, Star Ferry, trams, buses and in convenience stores. <strong>How much?</strong> Plan on about <strong>HK$300–400 per person (~$40–50)</strong> for the four Hong Kong days; start with HK$200 (~$26) and top up in the app as you go. That doesn't cover the airport ride (roughly HK$100–200, ~$13–26) and Macao's ferry and buses don't take Octopus. Don't overload it: leftover balance refunds take 6–8 weeks. <strong>On Android?</strong> I couldn't confirm an Android version, so buy a physical Octopus at the airport or an MTR station and top it up with cash.</div>
-          <div class="app"><div class="app-top"><span class="app-name">MTR Mobile</span><span class="where"><i class="hk">HK</i></span></div>
-            Hong Kong's official metro app: journey planner, exits, and live service status.</div>
-          <div class="app"><div class="app-top"><span class="app-name">Trip.com</span><span class="where"><i class="hk">HK</i><i class="cn">China</i></span></div>
-            Trains, hotels and attraction tickets in English. The easiest way to book the high-speed rail legs.</div>
-        </div>
-      </details>
+      <div class="plat" role="group" aria-label="Choose your phone">
+        <button type="button" class="plat-btn" data-plat="ios" aria-pressed="true">iPhone</button>
+        <button type="button" class="plat-btn" data-plat="android" aria-pressed="false">Android</button>
+      </div>
 
-      <details class="card">
-        <summary>Maps, words &amp; internet<span class="card-sub">Google doesn't work on the mainland</span></summary>
-        <div class="card-body apps">
-          <div class="app"><div class="app-top"><span class="app-name">Amap <span class="zh">高德地图</span></span><span class="where"><i class="cn">China</i></span></div>
-            The best map on the mainland, with an English mode. Apple Maps also works there; Google Maps doesn't.</div>
-          <div class="app"><div class="app-top"><span class="app-name">Google Maps</span><span class="where"><i class="hk">HK</i><i class="mo">Macao</i></span></div>
-            Perfect in Hong Kong and Macao. Download offline areas too, for spots with weak signal.</div>
-          <div class="app"><div class="app-top"><span class="app-name">Apple Translate</span><span class="where"><i class="hk">HK</i><i class="mo">Macao</i><i class="cn">China</i></span></div>
-            Works on the mainland without a VPN (Google Translate doesn't). <strong>Download these two for offline use</strong> before you fly: <strong>Chinese (Mandarin, Simplified)</strong> for Guilin and Chongqing, and <strong>Chinese (Cantonese, Traditional)</strong> for Hong Kong and Macao. Skip Mandarin, Traditional (that's mostly Taiwan).
-            <br><br><strong>Camera tab:</strong> point it at a menu or sign and it translates on screen. Pick the language that matches the sign: Simplified on the mainland, Traditional in Hong Kong and Macao. Try it on a Chinese menu photo at home.
-            <br><br><strong>Conversation tab:</strong> works best with Mandarin. In Hong Kong, English usually works, so type or show a phrase if speaking isn't picked up.</div>
-          <div class="app"><div class="app-top"><span class="app-name">Pleco</span><span class="where"><i class="cn">China</i></span></div>
-            A free Chinese dictionary. Handy for a single word on a menu.</div>
-          <div class="app"><div class="app-top"><span class="app-name">VPN or roaming eSIM</span><span class="where"><i class="cn">China</i></span></div>
-            Instagram, WhatsApp, Gmail and Google are blocked on the mainland. A VPN gets around that, and so does a roaming eSIM on a Hong Kong or regional plan (Airalo, Nomad, etc.), because its data leaves the country before it hits the internet. Set it up and test it <strong>at home</strong>.</div>
-        </div>
-      </details>
+      <div class="homescreen" aria-label="Your trip apps, as they'd look on your home screen">
+        <a class="hs-app" href="#app-alipay" data-open="app-alipay"><span class="ico ico-alipay" aria-hidden="true"><b>支</b></span><span class="hs-name">Alipay</span></a>
+        <a class="hs-app" href="#app-wechat" data-open="app-wechat"><span class="ico ico-wechat" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><ellipse cx="9.5" cy="10" rx="7" ry="6" fill="#fff"/><ellipse cx="15.5" cy="14.5" rx="6.2" ry="5" fill="#fff" stroke="#07c160" stroke-width="1.2"/><circle cx="7" cy="8.6" r=".9" fill="#07c160"/><circle cx="11.6" cy="8.6" r=".9" fill="#07c160"/></svg></span><span class="hs-name">WeChat</span></a>
+        <a class="hs-app" href="#app-didi" data-open="app-didi"><span class="ico ico-didi" aria-hidden="true"><b>D</b></span><span class="hs-name">DiDi</span></a>
+        <a class="hs-app p-ios" href="#app-octopus-t" data-open="app-octopus-t"><span class="ico ico-octopus" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><circle cx="12" cy="9" r="6"/><path d="M5 14c0 3-1 4-2 5m5-3c0 2-.5 3-1.5 4m5.5-3v4m3.5-4c0 2 .5 3 1.5 4m1.5-6c0 3 1 4 2 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="9.7" cy="8.4" r="1.1" fill="#e8730c"/><circle cx="14.3" cy="8.4" r="1.1" fill="#e8730c"/></svg></span><span class="hs-name">Octopus for Tourists</span></a>
+        <a class="hs-app p-and" href="#app-octopus-c" data-open="app-octopus-c"><span class="ico ico-octopus" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><circle cx="12" cy="9" r="6"/><path d="M5 14c0 3-1 4-2 5m5-3c0 2-.5 3-1.5 4m5.5-3v4m3.5-4c0 2 .5 3 1.5 4m1.5-6c0 3 1 4 2 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="9.7" cy="8.4" r="1.1" fill="#e8730c"/><circle cx="14.3" cy="8.4" r="1.1" fill="#e8730c"/></svg></span><span class="hs-name">Octopus card</span></a>
+        <a class="hs-app" href="#app-mtr" data-open="app-mtr"><span class="ico ico-mtr" aria-hidden="true"><b class="sm">MTR</b></span><span class="hs-name">MTR Mobile</span></a>
+        <a class="hs-app" href="#app-trip" data-open="app-trip"><span class="ico ico-trip" aria-hidden="true"><b>T</b></span><span class="hs-name">Trip.com</span></a>
+        <a class="hs-app" href="#app-amap" data-open="app-amap"><span class="ico ico-amap" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.7 6.5 12.5 6.5 12.5s6.5-7.8 6.5-12.5A6.5 6.5 0 0 0 12 2.5z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#1a6ef5"/></svg></span><span class="hs-name">Amap</span></a>
+        <a class="hs-app" href="#app-gmaps" data-open="app-gmaps"><span class="ico ico-gmaps" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.7 6.5 12.5 6.5 12.5s6.5-7.8 6.5-12.5A6.5 6.5 0 0 0 12 2.5z" fill="#ea4335"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg></span><span class="hs-name">Google Maps</span></a>
+        <a class="hs-app p-ios" href="#app-translate-i" data-open="app-translate-i"><span class="ico ico-translate" aria-hidden="true"><b class="sm">A文</b></span><span class="hs-name">Apple Translate</span></a>
+        <a class="hs-app p-and" href="#app-translate-a" data-open="app-translate-a"><span class="ico ico-translate" aria-hidden="true"><b class="sm">A文</b></span><span class="hs-name">Microsoft Translator</span></a>
+        <a class="hs-app" href="#app-pleco" data-open="app-pleco"><span class="ico ico-pleco" aria-hidden="true"><b>字</b></span><span class="hs-name">Pleco</span></a>
+        <a class="hs-app" href="#app-vpn" data-open="app-vpn"><span class="ico ico-vpn" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.8 4.5 5.7v5.6c0 4.5 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.2 7.5-9.7V5.7z" fill="#fff"/><path d="m8.8 12 2.4 2.4 4.2-4.6" stroke="#3a4a63" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hs-name">VPN or roaming eSIM</span></a>
+      </div>
+      <p class="ico-note">Icons are simplified stand-ins in each app's colors. Look for the real icon in your app store.</p>
+
+      <h3 class="ap-group">Pay &amp; get around</h3>
+      <details class="appd" id="app-alipay">
+          <summary><span class="ico ico-alipay" aria-hidden="true"><b>支</b></span><span class="ap-main"><span class="ap-name">Alipay <span class="zh">支付宝</span></span><span class="ap-short">Pay for almost everything on the mainland.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="cn">China</i></span></p><p>How you pay for food, taxis, tickets and the metro in China. <strong>Link a Visa or Mastercard before you leave</strong> and make a small test payment at home.</p>
+      <p>It also has DiDi and metro QR codes built in, so it can cover rides even if another app won't load.</p><p class="get"><span class="p-ios">Get it on the <strong>App Store</strong>.</span><span class="p-and">Get it on <strong>Google Play</strong>.</span></p></div>
+        </details>
+      <details class="appd" id="app-wechat">
+          <summary><span class="ico ico-wechat" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><ellipse cx="9.5" cy="10" rx="7" ry="6" fill="#fff"/><ellipse cx="15.5" cy="14.5" rx="6.2" ry="5" fill="#fff" stroke="#07c160" stroke-width="1.2"/><circle cx="7" cy="8.6" r=".9" fill="#07c160"/><circle cx="11.6" cy="8.6" r=".9" fill="#07c160"/></svg></span><span class="ap-main"><span class="ap-name">WeChat <span class="zh">微信</span></span><span class="ap-short">Messaging, plus the other half of mainland payments.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="cn">China</i></span></p><p>WeChat Pay works like Alipay. Many restaurants have you order by scanning a QR code at the table, and some only take WeChat.</p>
+      <p>It also works as a group chat for the nine of you, and it keeps working on the mainland without a VPN. Set the group up before you go.</p><p class="get"><span class="p-ios">Get it on the <strong>App Store</strong>.</span><span class="p-and">Get it on <strong>Google Play</strong>.</span></p></div>
+        </details>
+      <details class="appd" id="app-didi">
+          <summary><span class="ico ico-didi" aria-hidden="true"><b>D</b></span><span class="ap-main"><span class="ap-name">DiDi</span><span class="ap-short">The mainland's Uber, with an English app.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="cn">China</i></span></p><p>You enter the destination, so there's no talking needed, and it shows the driver where to go. With nine people, order two cars.</p>
+      <p>You can pay in the app with Alipay or WeChat Pay. It's also reachable from inside Alipay if the standalone app gives you trouble.</p><p class="get"><span class="p-ios">Get it on the <strong>App Store</strong>.</span><span class="p-and">Get it on <strong>Google Play</strong>.</span></p></div>
+        </details>
+      <details class="appd p-ios" id="app-octopus-t">
+          <summary><span class="ico ico-octopus" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><circle cx="12" cy="9" r="6"/><path d="M5 14c0 3-1 4-2 5m5-3c0 2-.5 3-1.5 4m5.5-3v4m3.5-4c0 2 .5 3 1.5 4m1.5-6c0 3 1 4 2 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="9.7" cy="8.4" r="1.1" fill="#e8730c"/><circle cx="14.3" cy="8.4" r="1.1" fill="#e8730c"/></svg></span><span class="ap-main"><span class="ap-name">Octopus for Tourists</span><span class="ap-short">Hong Kong transit card on your iPhone.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="hk">HK</i></span></p><p>Get <strong>Octopus for Tourists</strong>, not the plain "Octopus" app, which is for Hong Kong residents and needs a Hong Kong card. It puts an Octopus in your iPhone Wallet, topped up with a US Visa or Mastercard through Apple Pay.</p>
+      <p>It works on the MTR, Star Ferry, trams, buses and in convenience stores.</p>
+      <p><strong>How much?</strong> Plan on about <strong>HK$300–400 per person (~$40–50)</strong> for the four Hong Kong days; start with HK$200 (~$26) and top up in the app as you go. That doesn't cover the airport ride (roughly HK$100–200, ~$13–26), and Macao's ferry and buses don't take Octopus.</p>
+      <p>Don't overload it: leftover balance refunds take 6–8 weeks.</p><p class="get">Get it on the <strong>App Store</strong>.</p></div>
+        </details>
+      <details class="appd p-and" id="app-octopus-c">
+          <summary><span class="ico ico-octopus" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><circle cx="12" cy="9" r="6"/><path d="M5 14c0 3-1 4-2 5m5-3c0 2-.5 3-1.5 4m5.5-3v4m3.5-4c0 2 .5 3 1.5 4m1.5-6c0 3 1 4 2 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="9.7" cy="8.4" r="1.1" fill="#e8730c"/><circle cx="14.3" cy="8.4" r="1.1" fill="#e8730c"/></svg></span><span class="ap-main"><span class="ap-name">Octopus card</span><span class="ap-short">Hong Kong transit card (physical).</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="hk">HK</i></span></p><p>I couldn't confirm an Android version of Octopus for Tourists, so buy a <strong>physical Octopus card</strong> at the airport or at an MTR station and top it up with cash at MTR stations or 7-Eleven.</p>
+      <p><strong>How much?</strong> About <strong>HK$300–400 per person (~$40–50)</strong> for the four Hong Kong days. That doesn't cover the airport ride (roughly HK$100–200, ~$13–26). Macao's ferry and buses don't take Octopus.</p><p class="get">Buy it in Hong Kong: at the airport or any MTR station.</p></div>
+        </details>
+      <details class="appd" id="app-mtr">
+          <summary><span class="ico ico-mtr" aria-hidden="true"><b class="sm">MTR</b></span><span class="ap-main"><span class="ap-name">MTR Mobile</span><span class="ap-short">Hong Kong's official metro app.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="hk">HK</i></span></p><p>Journey planner, station exits and live service status. Handy for checking which exit to take, which matches the exit signs in this guide's Hong Kong routes.</p><p class="get"><span class="p-ios">Get it on the <strong>App Store</strong>.</span><span class="p-and">Get it on <strong>Google Play</strong>.</span></p></div>
+        </details>
+      <details class="appd" id="app-trip">
+          <summary><span class="ico ico-trip" aria-hidden="true"><b>T</b></span><span class="ap-main"><span class="ap-name">Trip.com</span><span class="ap-short">Trains, hotels and tickets in English.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="hk">HK</i><i class="cn">China</i></span></p><p>The easiest way to book the high-speed rail legs (Hong Kong → Guilin and Guilin → Chongqing) in English. Book on the day the 15-day sales window opens. Holiday-week trains sell out.</p>
+      <p>You'll also use it to buy attraction tickets.</p><p class="get"><span class="p-ios">Get it on the <strong>App Store</strong>.</span><span class="p-and">Get it on <strong>Google Play</strong>.</span></p></div>
+        </details>
+<h3 class="ap-group">Maps, words &amp; internet</h3>
+      <details class="appd" id="app-amap">
+          <summary><span class="ico ico-amap" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.7 6.5 12.5 6.5 12.5s6.5-7.8 6.5-12.5A6.5 6.5 0 0 0 12 2.5z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#1a6ef5"/></svg></span><span class="ap-main"><span class="ap-name">Amap <span class="zh">高德地图</span></span><span class="ap-short">The best map on the mainland.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="cn">China</i></span></p><p>Has an English mode, and is better than any other map for Chinese street names and metro exits. Apple Maps also works there; Google Maps doesn't.</p>
+      <p>If you can't find it in your app store, Apple Maps is a decent backup. Download the Guilin and Chongqing areas for offline use before you go.</p><p class="get"><span class="p-ios">Get it on the <strong>App Store</strong>.</span><span class="p-and">Get it on <strong>Google Play</strong>.</span></p></div>
+        </details>
+      <details class="appd" id="app-gmaps">
+          <summary><span class="ico ico-gmaps" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.7 6.5 12.5 6.5 12.5s6.5-7.8 6.5-12.5A6.5 6.5 0 0 0 12 2.5z" fill="#ea4335"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg></span><span class="ap-main"><span class="ap-name">Google Maps</span><span class="ap-short">Great in Hong Kong and Macao.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="hk">HK</i><i class="mo">Macao</i></span></p><p>Perfect in Hong Kong and Macao, but useless on the mainland. Download the Hong Kong and Macao areas offline for spots with weak signal.</p><p class="get"><span class="p-ios">Get it on the <strong>App Store</strong>.</span><span class="p-and">Get it on <strong>Google Play</strong>.</span></p></div>
+        </details>
+      <details class="appd p-ios" id="app-translate-i">
+          <summary><span class="ico ico-translate" aria-hidden="true"><b class="sm">A文</b></span><span class="ap-main"><span class="ap-name">Apple Translate</span><span class="ap-short">Works on the mainland without a VPN.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="hk">HK</i><i class="mo">Macao</i><i class="cn">China</i></span></p><p><strong>Download these two for offline use</strong> before you fly: <strong>Chinese (Mandarin, Simplified)</strong> for Guilin and Chongqing, and <strong>Chinese (Cantonese, Traditional)</strong> for Hong Kong and Macao. Skip Mandarin, Traditional (that's mostly Taiwan).</p>
+      <p><strong>Camera tab:</strong> point it at a menu or sign and it translates on screen. Pick the language that matches the sign: Simplified on the mainland, Traditional in Hong Kong and Macao. Try it on a Chinese menu photo at home.</p>
+      <p><strong>Conversation tab:</strong> works best with Mandarin. In Hong Kong, English usually works, so type or show a phrase if speaking isn't picked up.</p><p class="get">Get it on the <strong>App Store</strong>.</p></div>
+        </details>
+      <details class="appd p-and" id="app-translate-a">
+          <summary><span class="ico ico-translate" aria-hidden="true"><b class="sm">A文</b></span><span class="ap-main"><span class="ap-name">Microsoft Translator</span><span class="ap-short">A translator that tends to work on the mainland.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="hk">HK</i><i class="mo">Macao</i><i class="cn">China</i></span></p><p>Apple Translate is iPhone-only. Google Translate is blocked on the mainland unless you use a VPN. <strong>Microsoft Translator</strong> is reported to work there without one, but <strong>test it at home and again once you're in the country</strong>.</p>
+      <p>Download the offline packs for Chinese (Simplified) for Guilin and Chongqing, and Chinese (Traditional) or Cantonese for Hong Kong and Macao. The camera feature reads menus and signs.</p><p class="get">Get it on <strong>Google Play</strong>.</p></div>
+        </details>
+      <details class="appd" id="app-pleco">
+          <summary><span class="ico ico-pleco" aria-hidden="true"><b>字</b></span><span class="ap-main"><span class="ap-name">Pleco</span><span class="ap-short">A free Chinese dictionary.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="cn">China</i></span></p><p>Handy for working out a single word on a menu, or a character on a sign. The basic version is free.</p><p class="get"><span class="p-ios">Get it on the <strong>App Store</strong>.</span><span class="p-and">Get it on <strong>Google Play</strong>.</span></p></div>
+        </details>
+      <details class="appd" id="app-vpn">
+          <summary><span class="ico ico-vpn" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2.8 4.5 5.7v5.6c0 4.5 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.2 7.5-9.7V5.7z" fill="#fff"/><path d="m8.8 12 2.4 2.4 4.2-4.6" stroke="#3a4a63" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ap-main"><span class="ap-name">VPN or roaming eSIM</span><span class="ap-short">Unblocks Google, WhatsApp, Instagram.</span></span></summary>
+          <div class="ap-body"><p class="use">Use it in: <span class="where"><i class="cn">China</i></span></p><p>Instagram, WhatsApp, Gmail and Google are blocked on the mainland. A VPN gets around that. So does a roaming eSIM on a Hong Kong or regional plan (Airalo, Nomad, etc.), because its data leaves the country before it hits the internet.</p>
+      <p>Set it up and test it <strong>at home</strong>: you often can't download a VPN once you're inside China.</p><p class="get"><span class="p-ios">Get it on the <strong>App Store</strong>.</span><span class="p-and">Get it on <strong>Google Play</strong>.</span></p></div>
+        </details>
     </div>
 
     <!-- ── PHRASES ───────────────────────────────────────────────── -->
@@ -304,6 +411,32 @@
     });
   }
   count();
+})();
+
+
+/* platform switch (iPhone / Android): changes icon shapes and which apps show */
+(function () {
+  var root = document.documentElement, KEY = 'byg-platform';
+  var btns = document.querySelectorAll('.plat-btn');
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var plat = saved || (/android/i.test(navigator.userAgent) ? 'android' : 'ios');
+  function apply(p) {
+    root.setAttribute('data-plat', p);
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-plat') === p));
+  }
+  apply(plat);
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () {
+    var p = this.getAttribute('data-plat'); apply(p);
+    try { localStorage.setItem(KEY, p); } catch (e) {}
+  });
+  // tapping an icon in the home-screen preview opens that app's details
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.hs-app');
+    if (!a) return;
+    e.preventDefault();
+    var d = document.getElementById(a.getAttribute('data-open'));
+    if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
 })();
 
 /* phrases: tap to show full-screen for a waiter or driver */
