@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hk-trip-v66';
+const CACHE_NAME = 'hk-trip-v67';
 const ASSETS = [
   './',
   './index.html',
@@ -18,6 +18,8 @@ const ASSETS = [
   './assets/icons/alipay.png',
   './assets/icons/alipayhk.png',
   './assets/icons/gmaps.png',
+  './assets/icons/octopus-card.png',
+  './assets/icons/mstranslator.png',
   './assets/icons/gtranslate.png',
   './assets/icons/amap.png',
   './assets/icons/didi.png',
