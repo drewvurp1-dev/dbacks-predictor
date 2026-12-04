@@ -1,15 +1,20 @@
 /* Live HKG departures board — North America only.
-   Source: Hong Kong International Airport's public flight-information feed. The response is
-   expected as [{ date, arrival, cargo, list: [{ time, flight:[{no,airline}], status, destination:[IATA],
-   terminal, aisle, gate, ... }] }]. Field names are read defensively; if the feed is unreachable or
-   blocked by the browser, the board says so and links to the official departures page. */
+   Source: Hong Kong International Airport's public flight-information feed, mirrored into this
+   site as assets/hkg-data/<date>.json by the "HKG board data mirror" GitHub Action
+   (.github/scripts/fetch_hkg_board.py). The browser cannot read the airport feed directly —
+   it 403s every cross-origin request — so the board reads the same-origin mirrored copy,
+   which is already trimmed to North America departures. The mirrored format matches the
+   feed: [{ date, arrival, cargo, list: [{ time, flight:[{no,airline}], status,
+   destination:[IATA], terminal, aisle, gate, ... }] }]. Field names are read defensively;
+   if the mirrored data is missing or stale, the board says so and links to the official
+   departures page. */
 (function () {
   'use strict';
   var root = document.getElementById('hkgBoard');
   if (!root) return;
 
   var TRIP_DATE = '2027-01-04';
-  var FEED = 'https://www.hongkongairport.com/flightinfo-rest/rest/flights?cargo=false&arrival=false&lang=en&date=';
+  var DATA_BASE = 'assets/hkg-data/';
   var OFFICIAL = 'https://www.hongkongairport.com/en/flights/departures/passenger.page';
   var REFRESH_MS = 2 * 60 * 1000;
 
@@ -84,7 +89,7 @@
     state.loading = true; state.error = null; draw();
     var ctl = ('AbortController' in window) ? new AbortController() : null;
     var t = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
-    return fetch(FEED + encodeURIComponent(date), { signal: ctl ? ctl.signal : undefined, cache: 'no-store' })
+    return fetch(DATA_BASE + encodeURIComponent(date) + '.json?t=' + Date.now(), { signal: ctl ? ctl.signal : undefined, cache: 'no-store' })
       .then(function (r) { if (t) clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(function () { throw new Error('unexpected response from the airport'); }); })
       .then(function (json) {
         state.rows = normalise(json); state.fetchedAt = new Date(); state.stale = false; state.loading = false;
@@ -94,7 +99,8 @@
       .catch(function (err) {
         if (t) clearTimeout(t);
         var why = err && err.name === 'AbortError' ? 'timed out'
-          : (err && /Failed to fetch|NetworkError|Load failed/i.test(err.message) ? 'no connection, or the browser blocked the airport\'s data' : (err && err.message) || 'failed');
+          : (err && /HTTP 404/.test(err.message) ? 'the mirrored data for that date has not been published yet'
+          : (err && /Failed to fetch|NetworkError|Load failed/i.test(err.message) ? 'no connection' : (err && err.message) || 'failed'));
         var saved = null;
         try { saved = JSON.parse(localStorage.getItem(cacheKey(date)) || 'null'); } catch (e) {}
         if (saved && saved.rows) { state.rows = saved.rows; state.fetchedAt = new Date(saved.t); state.stale = true; }
@@ -174,14 +180,14 @@
       card.appendChild(ul);
     } else if (!state.error && !state.loading) {
       card.appendChild(el('div', 'hb-empty', state.which === 'trip'
-        ? 'No North America departures listed for Jan 4 yet. HKG usually publishes a day or two ahead, so check back then, or tap "Today (preview)" to see how the board works.'
+        ? 'No North America departures listed for Jan 4 yet. The airport only publishes about two weeks ahead, and the mirrored copy appears once it does — check back then, or tap "Today (preview)" to see how the board works.'
         : 'No North America departures listed for today.'));
     } else if (state.loading && !rows.length) {
       card.appendChild(el('div', 'hb-empty', 'Loading departures…'));
     }
 
     var foot = el('div', 'hb-foot');
-    foot.appendChild(document.createTextNode('Live data from Hong Kong International Airport, refreshed every 2 minutes while this page is open. Times, gates and status can change; always confirm on the airport screens and with your airline. Standby loads are not shown here. '));
+    foot.appendChild(document.createTextNode('Data from Hong Kong International Airport, mirrored into this site by a scheduled job (about every 20 minutes) and re-read every 2 minutes while this page is open. Times, gates and status can change; always confirm on the airport screens and with your airline. Standby loads are not shown here. '));
     var o = el('a', null, 'Official board'); o.href = OFFICIAL; o.target = '_blank'; o.rel = 'noopener';
     foot.appendChild(o); foot.appendChild(document.createTextNode('.'));
     card.appendChild(foot);
