@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hk-trip-v69';
+const CACHE_NAME = 'hk-trip-v70';
 const ASSETS = [
   './',
   './index.html',
@@ -38,6 +38,8 @@ const ASSETS = [
   './assets/leaflet/leaflet.css?v=1',
   './assets/leaflet/leaflet.js?v=1',
   './assets/daymap.css?v=12',
+  './assets/hkgboard.css?v=1',
+  './assets/hkgboard.js?v=1',
   './assets/daymap.js?v=13',
   './assets/Textile.ttf',
   './assets/Yabatzoe.otf',
@@ -91,6 +93,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   // Only GETs are cached. POSTs (e.g. the live metro-line lookups) go straight to the network.
   if (!req.url.startsWith('http') || req.method !== 'GET') return;
+  // Live airport data must always be fresh: never serve or save it from the cache.
+  if (new URL(req.url).hostname.endsWith('hongkongairport.com')) return;
 
   // Pages: network first, so a new version shows up on the very next load instead of the
   // old saved copy. If the network is slow (>3s, e.g. bad hotel Wi-Fi) or offline, fall back

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="assets/shell.css?v=29">
 <link rel="stylesheet" href="assets/scrolly.css?v=31">
 <link rel="stylesheet" href="assets/day-art.css?v=33">
+<link rel="stylesheet" href="assets/hkgboard.css?v=1">
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ── DAY 11 — "Standby for Takeoff" · a split-flap departure board
@@ -156,6 +157,12 @@
       <p class="lead" style="border:0;margin-top:8px;padding:0">However it goes today, it's the last line in the logbook. <a href="index.html">Back to overview →</a></p>
     </div>
 
+    <div class="block reveal">
+      <h2>Hong Kong → North America, live</h2>
+      <p class="lead">Once you land in Hong Kong, this is the board for the day's nonstops to North America: times, gates and status, straight from the airport.</p>
+      <div id="hkgBoard"><noscript><p class="lead">The live board needs JavaScript. Use the <a href="https://www.hongkongairport.com/en/flights/departures/passenger.page">official HKG departures board</a>.</p></noscript></div>
+    </div>
+
   </main>
 
   <nav class="daynav">
@@ -166,6 +173,7 @@
 
 </div>
 <script src="assets/shell.js?v=29"></script>
+<script src="assets/hkgboard.js?v=1" defer></script>
 <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch((err) => {
