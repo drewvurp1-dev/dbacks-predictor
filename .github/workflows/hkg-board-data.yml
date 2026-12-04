@@ -1,0 +1,38 @@
+name: HKG board data mirror
+
+# The Day 11 board cannot read Hong Kong Airport's feed from the browser
+# (the feed 403s every cross-origin request), so this job mirrors a trimmed
+# copy into the site itself. See .github/scripts/fetch_hkg_board.py.
+
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hkg-board-data
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and trim the airport feed
+        run: python3 .github/scripts/fetch_hkg_board.py
+
+      - name: Commit if the data changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/hongkong-chongqing/assets/hkg-data
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "Update HKG board data mirror"
+            git push
+          fi
