@@ -19,16 +19,15 @@
 <link rel="stylesheet" href="assets/day-art.css?v=33">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ── DAY 2 — "Plus-Sized Park Hoppers" · theme-park candy sky
-     Bright confetti gradient behind light glass; jade accent for the
-     Big Buddha half of the day. ── */
+  /* ── DAY 2 — "Plus-Sized Park Hoppers" · Hong Kong Disneyland
+     Impasto painting: the Castle of Magical Dreams at sunset. Real
+     painting, so the stage uses <img class="bg-art"> and --sc-art
+     stays unset (see day 1). Jade accent for the Big Buddha half of
+     the day. ── */
   body {
     --page-backdrop: #2a1f52;
     --font-display: 'Fredoka', system-ui, sans-serif;
     --font-body:    'Nunito', system-ui, sans-serif;
-
-    --sc-art:      var(--art-2);
-    --sc-art-size: var(--art-2-size);
 
     --sc-accent:   #6a3fd6;   /* park purple, darkened for cream */
     --sc-accent-2: #0f8a67;   /* jade — the Big Buddha thread */
@@ -43,7 +42,7 @@
 <body>
 
 <div class="bg-stage" aria-hidden="true">
-  <div class="bg-art"></div>
+  <img class="bg-art" src="assets/DisneyCastle.jpeg" alt="">
   <div class="bg-tint"></div>
 </div>
 

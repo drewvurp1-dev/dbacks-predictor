@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hk-trip-v73';
+const CACHE_NAME = 'hk-trip-v74';
 const ASSETS = [
   './',
   './index.html',
@@ -51,6 +51,8 @@ const ASSETS = [
   './assets/HongKong.jpeg',
   './assets/HongKong-thumb.jpg',
   './assets/MacaoPaint.jpeg',
+  './assets/DisneyCastle.jpeg',
+  './assets/DisneyCastle-thumb.jpg',
   './assets/GuilinPaint.jpeg',
   './assets/OldTownPaint.jpeg',
   './assets/OldTownPaint-thumb.jpg',
