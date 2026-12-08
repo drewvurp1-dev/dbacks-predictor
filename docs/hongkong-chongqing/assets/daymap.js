@@ -53,8 +53,8 @@
         how: 'Free casino shuttle buses run from the ferry terminals — look for the Venetian shuttle. Taxi as backup.' },
       { n: 'The Parisian', ll: [22.1432, 113.5603], mode: 'walk',
         how: 'Across the Cotai Strip from the Venetian — a few minutes\' walk.' },
-      { n: 'Wynn Palace', ll: [22.1463, 113.5516], mode: 'didi',
-        how: 'Short taxi (~5 min) or ~20 min on foot from the Parisian.' },
+      { n: 'Wynn Palace', tag: 'SkyCab + Performance Lake', ll: [22.1463, 113.5516], mode: 'didi',
+        how: 'Short taxi (~5 min) or ~20 min on foot from the Parisian. Time it for after 16:00: the SkyCab runs 16:00–22:00 on Sundays, and the Performance Lake shows run every 20 min after 18:00.' },
       { n: 'Grand Lisboa', tag: 'Downtown', ll: [22.1911, 113.5414], mode: 'bus',
         how: 'City bus or taxi from Cotai to the old town on the peninsula (~15–20 min).' },
       { n: 'Senado Square', ll: [22.1939, 113.5394], mode: 'walk',
@@ -109,7 +109,7 @@
       { n: 'Liziba Station', tag: 'Line 2 through the building', ll: [29.5521, 106.5317], mode: 'metro',
         how: 'From Raffles City: Line 1 from Chaotianmen two stops to Jiaochangkou, then Line 2 toward Yudong (6 stops). The station is inside a 19-storey apartment block; viewing platform across the street.' },
       { n: 'Yangtze River Cableway', ll: [29.5565, 106.5825], mode: 'didi',
-        how: 'DiDi ~15 min (no clean metro link). Go early or buy a timed ticket.' },
+        how: 'The pin sits at the North Station (Xiaoshizi, Line 1/6 exit 5B) — DiDi ~15 min from Raffles City. Shorter queues at the South Station: Line 6/Loop to Shangxinjie, exit 2, ~550 m walk. Go early or buy a timed ticket.' },
       { n: 'Shibati (Eighteen Steps)', ll: [29.5543, 106.5667], mode: 'didi',
         how: 'From Raffles City: Line 1 two stops to Jiaochangkou, then a short walk to the top of the steps. From the cableway: a short DiDi or ~25 min on foot.' },
       { n: 'Jiangtan Park', tag: 'Drone show', ll: [29.5724, 106.5791], mode: 'metro',
@@ -118,6 +118,8 @@
     8: { color: CQ, home: CQ_HOTEL, stops: [
       { n: 'Ciqikou Ancient Town', ll: [29.5800, 106.4495], mode: 'metro',
         how: 'Line 1 from Chaotianmen (at Raffles City) straight to Ciqikou Station (磁器口站) — no change.' },
+      { n: 'Shancheng Alley', tag: 'Walking route start · option', opt: true, ll: [29.5518, 106.5683], mode: 'metro',
+        how: 'Line 1 from Chaotianmen two stops to Jiaochangkou, then a short walk (confirm the lane entrance in Amap). Start of the optional old-town walking route: Shancheng Alley → Shibati → Jiefangbei → Baixiangju → Cableway → Daijia Alley → Hongyadong → Qiansimen Bridge.' },
       { n: 'Hongyadong', tag: 'On foot this time', ll: [29.5622, 106.5779], mode: 'metro',
         how: 'Line 2 to Linjiangmen (临江门站), Exit 2 — via Line 1 to Jiaochangkou from Raffles City — or just walk (~25 min). Walk it top to bottom, then stay for the lights at dusk.' }
     ] },
@@ -276,6 +278,11 @@
         note: 'Direct, no change — Chaotianmen station is right at Raffles City. Older maps show Jiandingpo 尖顶坡 as the west end; either way it is the train heading away from downtown.' }
     ],
     '8:1': [
+      { line: T.CQ1, board: { en: 'Chaotianmen', zh: '朝天门' }, dir: { en: 'Bishan', zh: '璧山' },
+        seg: ['Chaotianmen', 'Jiaochangkou'], min: '~5 min', alight: { en: 'Jiaochangkou', zh: '较场口' },
+        note: 'Shancheng Alley (山城巷) is a short walk from Jiaochangkou — confirm the lane entrance in Amap. This is the optional walking-route start; it replaces the Ciqikou morning.' }
+    ],
+    '8:2': [
       { line: T.CQ1, board: { en: 'Chaotianmen', zh: '朝天门' }, dir: { en: 'Bishan', zh: '璧山' },
         seg: ['Chaotianmen', 'Jiaochangkou'], min: '~5 min', alight: { en: 'Jiaochangkou', zh: '较场口' },
         note: 'Change here to Line 2. (Or skip the metro and walk ~25 min from Raffles City.)' },
