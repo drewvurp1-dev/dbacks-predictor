@@ -135,7 +135,9 @@
       { n: 'Three Gorges Museum', ll: [29.5617, 106.5467], mode: 'metro',
         how: 'From Raffles City: Line 1 three stops to Qixinggang, change to Line 10 for one stop to Grand Hall Station (大礼堂站), Exit 1.' },
       { n: 'Great Hall of the People', ll: [29.5637, 106.5455], mode: 'walk',
-        how: 'Across the plaza from the museum — a couple of minutes on foot.' }
+        how: 'Across the plaza from the museum — a couple of minutes on foot.' },
+      { n: 'Dongjiaxi Flea Market', tag: '董家溪跳蚤市场 · option', ll: [29.5810, 106.5280], mode: 'metro',
+        how: 'From Grand Hall Station: Line 10 toward Wangjiazhuang, 3 stops to Hongtudi, change to Line 6 for one stop back toward Chayuan to Wulidian (五里店站), Exit 3 — then ~590 m uphill to the market.' }
     ] }
   };
 
@@ -164,7 +166,8 @@
     TM: SL([['紅磡','Hung Hom'],['尖東','East Tsim Sha Tsui'],['柯士甸','Austin']]),
     // Chongqing — station order checked against two Chongqing metro maps (the newer one also confirms Line 1 runs Chaotianmen ↔ Bishan)
     CQ1: SL([['朝天门','Chaotianmen'],['小什字','Xiaoshizi'],['较场口','Jiaochangkou'],['七星岗','Qixinggang'],['两路口','Lianglukou'],['鹅岭','Eling'],['大坪','Daping'],['石油路','Shiyou Road'],['歇台子','Xietaizi'],['石桥铺','Shiqiaopu'],['高庙村','Gaomiaocun'],['马家岩','Majiayan'],['小龙坎','Xiaolongkan'],['沙坪坝','Shapingba'],['杨公桥','Yanggongqiao'],['烈士墓','Martyrs Cemetery'],['磁器口','Ciqikou']]),
-    CQ10: SL([['七星岗','Qixinggang'],['大礼堂','Chongqing People\'s Auditorium'],['曾家岩','Zengjiayan']]),
+    CQ10: SL([['七星岗','Qixinggang'],['大礼堂','Chongqing People\'s Auditorium'],['曾家岩','Zengjiayan'],['鲤鱼池','Liyuchi'],['红土地','Hongtudi']]),
+    CQ6: SL([['小什字','Xiaoshizi'],['大剧院','Grand Theater'],['江北城','Jiangbeicheng'],['五里店','Wulidian'],['红土地','Hongtudi'],['黄泥塝','Huangnibang'],['红旗河沟','Hongqihegou']]),
     CQ2: SL([['较场口','Jiaochangkou'],['临江门','Linjiangmen'],['黄花园','Huanghuayuan'],['大溪沟','Daxigou'],['曾家岩','Zengjiayan'],['牛角沱','Niujiaotuo'],['李子坝','Liziba'],['佛图关','Fotuguan'],['大坪','Daping'],['袁家岗','Yuanjiagang'],['谢家湾','Xiejiawan'],['杨家坪','Yangjiaping'],['动物园','Chongqing Zoo']])
   };
   /* Station wall colours differ station by station; only ones confirmed from a photo are
@@ -186,6 +189,7 @@
     SH:  { en: 'Free casino shuttle', zh: '免費穿梭巴士', c: '#d8b24a', mode: 'Bus' },
     CQ1: { en: 'Line 1', zh: '1号线', c: '#d4001a', mode: 'Metro', all: ST.CQ1 },
     CQ2: { en: 'Line 2', zh: '2号线', c: '#0a8f45', mode: 'Metro', all: ST.CQ2 },
+    CQ6: { en: 'Line 6', zh: '6号线', c: '#0057a8', mode: 'Metro', all: ST.CQ6 },
     CQ10:{ en: 'Line 10', zh: '10号线', c: '#6a3a8f', mode: 'Metro', all: ST.CQ10 }
   };
   var ROUTES = {
@@ -303,6 +307,15 @@
         seg: ['Qixinggang', 'Chongqing People\'s Auditorium'], min: '~2 min', alight: { en: 'Chongqing People\'s Auditorium', zh: '大礼堂' },
         exit: { code: '1', zh: '三峡博物馆 / 人民大礼堂', en: 'Three Gorges Museum · Great Hall' },
         note: 'Take the northbound Line 10 train — it is the next stop after Qixinggang.' }
+    ],
+    '10:3': [
+      { line: T.CQ10, board: { en: 'Chongqing People\'s Auditorium', zh: '大礼堂' }, dir: { en: 'Wangjiazhuang', zh: '王家庄' },
+        seg: ['Chongqing People\'s Auditorium', 'Hongtudi'], min: '~8 min', alight: { en: 'Hongtudi', zh: '红土地' },
+        note: 'Change here to Line 6.' },
+      { line: T.CQ6, board: { en: 'Hongtudi', zh: '红土地' }, dir: { en: 'Chayuan', zh: '茶园' },
+        seg: ['Hongtudi', 'Wulidian'], min: '~2 min', alight: { en: 'Wulidian', zh: '五里店' },
+        exit: { code: '3', zh: '五红路 / 建新东路', en: 'Wuhong Road · Jianxin East Road' },
+        note: 'From Exit 3, ~590 m uphill to the market — search Amap for 董家溪跳蚤市场(五红路店).' }
     ]
   };
 
