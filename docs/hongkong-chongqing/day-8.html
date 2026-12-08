@@ -64,6 +64,15 @@
     --sc-title-ink:      #fbf0e4;
     --sc-title-shadow:   drop-shadow(0 2px 6px rgba(0,0,0,0.45)) drop-shadow(0 0 26px rgba(50,30,30,0.5));
   }
+
+  /* ── Old-town walking route: numbered list + mini map ── */
+  .route-list { list-style: none; margin: 10px 0 6px; padding: 0; }
+  .route-list li { display: flex; align-items: center; gap: 9px; padding: 5px 0; }
+  .route-list li + li { border-top: 1px dashed rgba(127,127,127,.25); }
+  .route-list .rn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px; border-radius: 50%; background: #ff5fb0; color: #14131c; font: 800 11px/1 var(--font-body, system-ui, sans-serif); }
+  .route-list .rz { opacity: .75; font-size: .92em; }
+  .walkmap { height: 300px; border-radius: 12px; margin-top: 12px; --dm: #ff5fb0; z-index: 0; }
+  .walkmap-cap { font-size: .85em; opacity: .75; margin-top: 6px; }
 </style>
 </head>
 <body class="glass-dark">
@@ -172,8 +181,21 @@
         <div class="card-body">
           <div class="stop">
             <span class="stop-name">Shancheng Alley → Hongyadong on foot<a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Shancheng+Alley+Chongqing" target="_blank" rel="noopener">Map</a></span>
-            The route, in order: Shancheng Alley (山城巷) → Shibati (十八梯) → Jiefangbei (解放碑) → Baixiangju (白象居) → the Yangtze Cableway → Daijia Alley (戴家巷) → Hongyadong (洪崖洞) → Qiansimen Bridge (千厮门大桥). It's the old town strung on one line — lanes, stairs and river views, ending on the bridge with Hongyadong lit behind you. If you ride the cableway here, the Day 7 south-station tip applies. Trade-off: this replaces the slow Ciqikou morning — doing both makes it a full, on-your-feet day.
+            The old town strung on one line — lanes, stairs and river views, ending on the bridge with Hongyadong lit behind you. In order:
+            <ol class="route-list">
+              <li><span class="rn">1</span><span>Shancheng Alley <span class="rz">山城巷</span></span></li>
+              <li><span class="rn">2</span><span>Shibati (Eighteen Steps) <span class="rz">十八梯</span></span></li>
+              <li><span class="rn">3</span><span>Jiefangbei <span class="rz">解放碑</span></span></li>
+              <li><span class="rn">4</span><span>Baixiangju <span class="rz">白象居</span></span></li>
+              <li><span class="rn">5</span><span>Yangtze Cableway <span class="rz">长江索道</span></span></li>
+              <li><span class="rn">6</span><span>Daijia Alley <span class="rz">戴家巷</span></span></li>
+              <li><span class="rn">7</span><span>Hongyadong <span class="rz">洪崖洞</span></span></li>
+              <li><span class="rn">8</span><span>Qiansimen Bridge <span class="rz">千厮门大桥</span></span></li>
+            </ol>
+            If you ride the cableway here, the Day 7 south-station tip applies. Trade-off: this replaces the slow Ciqikou morning — doing both makes it a full, on-your-feet day.
             <span class="cost free">Free (cableway ¥30 if you ride it)</span>
+            <div id="walkmap" class="walkmap" role="img" aria-label="Mini map of the old-town walking route, eight numbered pins from Shancheng Alley to Qiansimen Bridge"></div>
+            <p class="walkmap-cap">The route on a map — pins are approximate and the line is the walking order, not a turn-by-turn path. Follow Amap on the ground.</p>
           </div>
         </div>
       </details>
@@ -198,6 +220,51 @@
 <script src="assets/shell.js?v=29"></script>
 <script src="assets/leaflet/leaflet.js?v=1"></script>
 <script src="assets/daymap.js?v=15"></script>
+<script>
+(function () {
+  var pts = [
+    [29.5518, 106.5683, 'Shancheng Alley'],
+    [29.5543, 106.5667, 'Shibati'],
+    [29.5580, 106.5770, 'Jiefangbei'],
+    [29.5570, 106.5860, 'Baixiangju'],
+    [29.5565, 106.5825, 'Yangtze Cableway (north station)'],
+    [29.5600, 106.5730, 'Daijia Alley'],
+    [29.5622, 106.5779, 'Hongyadong'],
+    [29.5640, 106.5768, 'Qiansimen Bridge']
+  ];
+  var holder = document.getElementById('walkmap');
+  if (!holder) return;
+  var details = holder.closest('details');
+  var done = false;
+  function init() {
+    if (done) return;
+    done = true;
+    if (!window.L) { holder.style.display = 'none'; return; }
+    var map = L.map(holder, { scrollWheelZoom: false, tap: true });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      crossOrigin: true,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+    var latlngs = pts.map(function (p) { return [p[0], p[1]]; });
+    L.polyline(latlngs, { color: '#ff5fb0', weight: 3, dashArray: '6 6', opacity: .9 }).addTo(map);
+    pts.forEach(function (p, i) {
+      L.marker([p[0], p[1]], {
+        icon: L.divIcon({ className: '', html: '<div class="dm-pin">' + (i + 1) + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }),
+        title: p[2], keyboard: true
+      }).addTo(map);
+    });
+    map.fitBounds(L.latLngBounds(latlngs), { padding: [18, 18] });
+    setTimeout(function () { map.invalidateSize(); }, 60);
+  }
+  if (details) {
+    if (details.open) init();
+    details.addEventListener('toggle', function () { if (details.open) init(); });
+  } else {
+    init();
+  }
+})();
+</script>
 <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch((err) => {
