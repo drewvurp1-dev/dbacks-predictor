@@ -167,7 +167,7 @@
     // Chongqing — station order checked against two Chongqing metro maps (the newer one also confirms Line 1 runs Chaotianmen ↔ Bishan)
     CQ1: SL([['朝天门','Chaotianmen'],['小什字','Xiaoshizi'],['较场口','Jiaochangkou'],['七星岗','Qixinggang'],['两路口','Lianglukou'],['鹅岭','Eling'],['大坪','Daping'],['石油路','Shiyou Road'],['歇台子','Xietaizi'],['石桥铺','Shiqiaopu'],['高庙村','Gaomiaocun'],['马家岩','Majiayan'],['小龙坎','Xiaolongkan'],['沙坪坝','Shapingba'],['杨公桥','Yanggongqiao'],['烈士墓','Martyrs Cemetery'],['磁器口','Ciqikou']]),
     CQ10: SL([['七星岗','Qixinggang'],['大礼堂','Chongqing People\'s Auditorium'],['曾家岩','Zengjiayan'],['鲤鱼池','Liyuchi'],['红土地','Hongtudi']]),
-    CQ6: SL([['小什字','Xiaoshizi'],['大剧院','Grand Theater'],['江北城','Jiangbeicheng'],['五里店','Wulidian'],['红土地','Hongtudi'],['黄泥塝','Huangnibang'],['红旗河沟','Hongqihegou']]),
+    CQ6: SL([['小什字','Xiaoshizi'],['大剧院','Grand Theater'],['江北城','Jiangbeicheng'],['五里店','Wulidian'],['红土地','Hongtudi'],['黄泥磅','Huangnibang'],['红旗河沟','Hongqihegou']]),
     CQ2: SL([['较场口','Jiaochangkou'],['临江门','Linjiangmen'],['黄花园','Huanghuayuan'],['大溪沟','Daxigou'],['曾家岩','Zengjiayan'],['牛角沱','Niujiaotuo'],['李子坝','Liziba'],['佛图关','Fotuguan'],['大坪','Daping'],['袁家岗','Yuanjiagang'],['谢家湾','Xiejiawan'],['杨家坪','Yangjiaping'],['动物园','Chongqing Zoo']])
   };
   /* Station wall colours differ station by station; only ones confirmed from a photo are
