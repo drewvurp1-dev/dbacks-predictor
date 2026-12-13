@@ -16,36 +16,115 @@
 <link rel="stylesheet" href="assets/scrolly.css?v=31">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css?v=1">
 <link rel="stylesheet" href="assets/daymap.css?v=12">
-<link rel="stylesheet" href="assets/day-art.css?v=33">
+<link rel="stylesheet" href="assets/day-art.css?v=34">
+<link rel="preload" href="assets/SpecialElite.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ── DAY 9 — "The Pandas & the Printing Press"
-     Two halves of one day, on purpose: panda black-and-white in the
-     morning, retro-industrial ink red in the afternoon. ── */
+     Impasto painting: a giant panda and a red panda in the bamboo,
+     printing-press gears behind them, Chongqing's river hills above —
+     with a blank cream smear painted across the middle for the title
+     to sit in, like a printed label. Real painting, so the stage uses
+     <img class="bg-art"> and --sc-art stays unset (see day 1).
+     Two halves of one day, on purpose: panda
+     black-and-white in the morning, retro-industrial ink red in the
+     afternoon. ── */
+  /* The title is typed onto the cream smear in Special Elite — a
+     distressed typewriter face, inked unevenly like a real strike.
+     Self-hosted from assets/ (Latin subset, WOFF2 53 KB) so it loads
+     offline and in mainland China where Google's font servers are
+     blocked; Courier New stands in if it ever fails. Special Elite by
+     Astigmatic, Apache License 2.0. Single weight: a synthetic bold
+     would just smear the distressing. */
+  @font-face {
+    font-family: 'Special Elite';
+    src: url('assets/SpecialElite.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  /* Edge colours for any sliver behind the art (overscroll, bars):
+     the painting's own pale sky on top, bamboo shadow below. */
+  html { background: linear-gradient(to bottom, #b6bbb4 0%, #b6bbb4 50%, #4e4b2f 50%, #4e4b2f 100%); }
   body {
     --page-backdrop: #15130f;
     --font-display: 'Baloo 2', system-ui, sans-serif;
     --font-body:    'Nunito', system-ui, sans-serif;
 
-    --sc-art:      var(--art-9);
-    --sc-art-size: var(--art-9-size);
+    background: transparent;   /* let the html edge-colour gradient show through */
+    /* Frame on the cream smear: its centre is ~46.5% down the painting,
+       and object-position at that same % keeps it ~46% down the screen
+       at any aspect ratio (the title is lifted to meet it, below). */
+    --sc-art-pos: center 46.5%;
 
     --sc-accent:   #8a3214;   /* printing-press rust red */
     --sc-accent-2: #3a3733;   /* panda black, softened */
     --sc-total-v:  #d9906a;
 
-    --sc-title-size:     clamp(2.1rem, 10.5vw, 3.6rem);
-    --sc-title-lh:       1.12;
-    --sc-title-ink:      #faf7f0;
-    --sc-title-shadow:   drop-shadow(0 2px 5px rgba(0,0,0,0.6)) drop-shadow(0 0 24px rgba(138,50,20,0.4));
+    /* Sized to fit inside the cream smear: Special Elite is monospace,
+       so the long line measures 9.6em — at 7.8vw it spans ~75vw, inside
+       the smear's ~82vw, and two lines stand ~18vw tall in its ~22vw
+       band. Dark ink on the cream, like type off the press. */
+    --sc-title-font:     'Special Elite', 'Courier New', monospace;
+    --sc-title-size:     clamp(1.45rem, 7.8vw, 2.7rem);
+    --sc-title-lh:       1.15;
+    --sc-title-ink:      #332016;
+    --sc-title-shadow:   none;
   }
   details.card.press > summary { border-left-color: var(--sc-accent); }
+  /* Lift the title from screen-centre to the smear's centre (~46% down);
+     keep the shared scroll drift on top of the lift. */
+  .hero-mark { transform: translateY(calc(-4svh + var(--hero-scroll, 0) * -12px)); }
+  /* The scroll cue sits over the dark bamboo, not the cream — keep it light
+     even though the title ink is now dark. */
+  .scroll-cue { color: #faf7f0; }
+  /* ── Typewriter title ──
+     The script under the title splits it into letters (.tch), all
+     present but invisible so the finished title's place inside the
+     smear never shifts, then strikes them in one at a time with a
+     blinking block caret trailing the last strike. Without JS (or
+     with reduced motion) the title simply sits there, already typed. */
+  .hero-title .ln { animation: none; opacity: 1; }
+  .hero-title .tch {
+    display: inline-block;
+    white-space: pre;
+    opacity: 0;
+  }
+  .hero-title .tch.on {
+    opacity: var(--ink, 1);
+    transform: rotate(var(--r, 0deg));
+    animation: type-strike 0.14s ease-out;
+  }
+  @keyframes type-strike {
+    0%   { transform: translateY(-0.09em) scale(1.14) rotate(var(--r, 0deg)); }
+    55%  { transform: translateY(0.02em) scale(0.98) rotate(var(--r, 0deg)); }
+    100% { transform: rotate(var(--r, 0deg)); }
+  }
+  .hero-title .caret {
+    display: inline-block;
+    width: 0.52em;
+    height: 0.82em;
+    margin-left: 0.06em;
+    vertical-align: -0.08em;
+    background: var(--sc-title-ink);
+    opacity: 0.75;
+    animation: caret-blink 0.85s steps(1) infinite;
+  }
+  .hero-title .caret.done {
+    animation: caret-blink 0.85s steps(1) 3, caret-fade 0.6s ease 2.55s forwards;
+  }
+  @keyframes caret-blink { 50% { opacity: 0; } }
+  @keyframes caret-fade { to { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title .tch { opacity: 1; }
+    .hero-title .caret { display: none; }
+  }
 </style>
 </head>
 <body class="glass-dark">
 
 <div class="bg-stage" aria-hidden="true">
-  <div class="bg-art"></div>
+  <img class="bg-art" src="assets/PandasPress.jpeg" alt="">
   <div class="bg-tint"></div>
 </div>
 
@@ -93,6 +172,60 @@
   <section class="hero hero--full">
     <div class="hero-mark">
       <span class="hero-title"><span class="ln">The Pandas &amp;</span><span class="ln">the Printing Press</span></span>
+      <script>
+/* Type the title onto the cream smear, one letter at a time. */
+(function () {
+  var title = document.querySelector('.hero-title');
+  if (!title || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var lines = title.querySelectorAll('.ln'), chars = [];
+  title.setAttribute('role', 'img');
+  title.setAttribute('aria-label', 'The Pandas and the Printing Press');
+  for (var i = 0; i < lines.length; i++) {
+    var txt = lines[i].textContent;
+    lines[i].textContent = '';
+    for (var j = 0; j < txt.length; j++) {
+      var s = document.createElement('span');
+      s.className = 'tch';
+      s.setAttribute('aria-hidden', 'true');
+      /* a real typewriter strikes unevenly: a whisper of rotation and
+         ink density, different for every letter */
+      s.style.setProperty('--r', ((Math.random() - 0.5) * 2.2).toFixed(2) + 'deg');
+      s.style.setProperty('--ink', (0.86 + Math.random() * 0.14).toFixed(2));
+      s.textContent = txt[j];
+      lines[i].appendChild(s);
+      chars.push(s);
+    }
+    if (i < lines.length - 1) chars.push(null);   /* carriage return */
+  }
+  var caret = document.createElement('span');
+  caret.className = 'caret';
+  caret.setAttribute('aria-hidden', 'true');
+  lines[0].insertBefore(caret, lines[0].firstChild);
+
+  var n = 0;
+  function strike() {
+    if (n >= chars.length) { caret.classList.add('done'); return; }
+    var ch = chars[n++];
+    if (ch === null) {
+      /* carriage return: caret jumps to the start of the next line */
+      lines[1].insertBefore(caret, lines[1].firstChild);
+      setTimeout(strike, 380);
+      return;
+    }
+    ch.classList.add('on');
+    ch.after(caret);
+    /* human rhythm: quick strikes, a breath after each space */
+    var wait = 62 + Math.random() * 55 + (ch.textContent === ' ' ? 130 : 0);
+    setTimeout(strike, wait);
+  }
+  /* let the painting land first, and the typewriter face with it —
+     but never hold the title hostage to a slow font */
+  var started = false;
+  function start() { if (!started) { started = true; setTimeout(strike, 420); } }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+  setTimeout(start, 900);
+})();
+      </script>
     </div>
     <span class="scroll-cue">Scroll</span>
   </section>

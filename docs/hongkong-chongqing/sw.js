@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hk-trip-v79';
+const CACHE_NAME = 'hk-trip-v80';
 const ASSETS = [
   './',
   './index.html',
@@ -33,7 +33,7 @@ const ASSETS = [
   './full-guide.html',
   './assets/shell.css?v=29',
   './assets/scrolly.css?v=31',
-  './assets/day-art.css?v=33',
+  './assets/day-art.css?v=34',
   './assets/shell.js?v=29',
   './assets/leaflet/leaflet.css?v=1',
   './assets/leaflet/leaflet.js?v=1',
@@ -56,6 +56,9 @@ const ASSETS = [
   './assets/GuilinPaint.jpeg',
   './assets/OldTownPaint.jpeg',
   './assets/OldTownPaint-thumb.jpg',
+  './assets/PandasPress.jpeg',
+  './assets/PandasPress-thumb.jpg',
+  './assets/SpecialElite.woff2',
   './assets/CyberpunkCity.jpeg',
   './assets/CyberpunkCity-thumb.jpg',
   './assets/ChongqingNight.jpeg',

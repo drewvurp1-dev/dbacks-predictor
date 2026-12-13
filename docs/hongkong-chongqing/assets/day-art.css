@@ -12,10 +12,10 @@
    assets/ itself. Every page using these sits in the same directory, so
    one form works for all of them.
 
-   Days 1, 2, 3, 5, 6, 7 and 8 are the exception: they have real paintings, so those
+   Days 1, 2, 3, 5, 6, 7, 8 and 9 are the exception: they have real paintings, so those
    pages load the full-size file through <img class="bg-art"> (better
    loading priority for what is the page's LCP element) and --art-1 /
-   --art-3 / --art-5 / --art-6 / --art-7 / --art-8 below are small thumbnails, used only by the hub
+   --art-2 / --art-3 / --art-5 / --art-6 / --art-7 / --art-8 / --art-9 below are small thumbnails, used only by the hub
    tiles.
    ═══════════════════════════════════════════════════════════════════════ */
 
@@ -67,14 +67,11 @@
   --art-8: url("assets/OldTownPaint-thumb.jpg");
   --art-8-size: cover;
 
-  /* 9 · The Pandas & the Printing Press — panda black-and-white meets
-     retro-industrial ink red */
-  --art-9:
-    radial-gradient(circle, rgba(255,255,255,0.5) 1.6px, transparent 2px),
-    radial-gradient(circle at 20% 16%, rgba(245,245,240,0.9), transparent 40%),
-    radial-gradient(circle at 82% 78%, rgba(181,69,27,0.6), transparent 46%),
-    linear-gradient(180deg, #faf8f3 0%, #d9d3c8 30%, #2a2622 68%, #141210 100%);
-  --art-9-size: 40px 40px, cover, cover, cover;
+  /* 9 · The Pandas & the Printing Press — impasto painting: a giant
+     panda and a red panda in the bamboo, printing-press gears behind
+     them (thumbnail; hub tile only — day-9.html loads the full file) */
+  --art-9: url("assets/PandasPress-thumb.jpg");
+  --art-9-size: cover;
 
   /* 10 · Cut from the Same Cloth — charcoal suiting flannel, a gold
      tape-measure thread of light */
