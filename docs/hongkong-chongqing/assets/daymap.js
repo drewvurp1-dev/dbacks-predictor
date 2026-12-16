@@ -14,10 +14,11 @@
 
   var HK = '#59d6d0', MO = '#d8b24a', GL = '#6fbf94', CQ = '#ff5fb0';
 
-  /* The Hong Kong Airbnb (Causeway Bay, Electric Rd area; check in Dec 24, out Dec 28).
-     Street-level only — this site is public, so no unit number. Pin is approximate. */
-  var HOME = { n: 'Airbnb — Causeway Bay', tag: 'Electric Rd', ll: [22.2820, 114.1900], mode: 'metro',
-    how: 'Your base Dec 24–28. Nearest MTR is Tin Hau or Causeway Bay (both Island Line, same direction). Pin is approximate.' };
+  /* The Hong Kong Airbnb: Ernest Court, 27–29 Ngan Mok Street, Causeway Bay
+     (check in Dec 24, out Dec 28). Drew OK'd publishing the exact address on
+     Dec 16, 2026 — still no unit number. ~2 min walk from Tin Hau Exit A1. */
+  var HOME = { n: 'Airbnb — 27–29 Ngan Mok St', tag: 'Causeway Bay · Tin Hau', ll: [22.2841, 114.1922], mode: 'metro',
+    how: 'Your base Dec 24–28 at 27–29 Ngan Mok Street (銀幕街27至29號), Causeway Bay. Nearest MTR is Tin Hau (Island Line), Exit A1 on King\'s Road — about a 2-minute walk north up Ngan Mok Street.' };
 
   /* Sheraton Guilin Hotel, on the Li River downtown (check in Dec 28, out Dec 30). Pin approximate. */
   var GL_HOTEL = { n: 'Sheraton Guilin Hotel', tag: 'Downtown · Li River', ll: [25.2695, 110.2985], mode: 'didi',
@@ -67,10 +68,10 @@
         how: 'Taxi or bus across the bridge to Taipa (~15 min). Plan to be back at the ferry by ~21:00; last sailings ~22:00–23:00.' }
     ] },
     /* Day 4 has two maps: the Hong Kong morning ('4') and the Guilin evening ('4b'). */
-    4: { color: HK, home: { n: 'Airbnb check-out', tag: 'Causeway Bay · Dec 28', ll: HOME.ll, mode: 'metro',
+    4: { color: HK, home: { n: 'Airbnb check-out', tag: '27–29 Ngan Mok St · Dec 28', ll: HOME.ll, mode: 'metro',
       how: 'Check out with all bags. Aim to reach West Kowloon Station about 90 min before the train (arrive early for mainland immigration).' }, stops: [
       { n: 'Admiralty', tag: 'Change to East Rail', ll: [22.2788, 114.1655], mode: 'metro',
-        how: 'Island Line from Tin Hau or Causeway Bay toward Kennedy Town. Then follow the 東鐵綫 East Rail Line signs.' },
+        how: 'Island Line from Tin Hau (Exit A1 is ~2 min from the door) toward Kennedy Town. Then follow the 東鐵綫 East Rail Line signs.' },
       { n: 'Hung Hom', tag: 'Change to Tuen Ma', ll: [22.3029, 114.1820], mode: 'metro',
         how: 'East Rail Line under the harbour, 2 stops. Then follow the 屯馬綫 Tuen Ma Line signs.' },
       { n: 'West Kowloon Station', tag: 'High-speed train', ll: [22.3045, 114.1657], mode: 'metro',
@@ -166,6 +167,7 @@
     DRL: SL([['欣澳','Sunny Bay'],['迪士尼','Disneyland Resort']]),
     ER: SL([['金鐘','Admiralty'],['會展','Exhibition Centre'],['紅磡','Hung Hom'],['旺角東','Mong Kok East'],['九龍塘','Kowloon Tong'],['大圍','Tai Wai'],['沙田','Sha Tin'],['火炭','Fo Tan'],['馬場','Racecourse']]),
     TM: SL([['紅磡','Hung Hom'],['尖東','East Tsim Sha Tsui'],['柯士甸','Austin']]),
+    AE: SL([['機場','Airport'],['青衣','Tsing Yi'],['九龍','Kowloon'],['香港','Hong Kong']]),
     // Chongqing — station order checked against two Chongqing metro maps (the newer one also confirms Line 1 runs Chaotianmen ↔ Bishan)
     CQ1: SL([['朝天门','Chaotianmen'],['小什字','Xiaoshizi'],['较场口','Jiaochangkou'],['七星岗','Qixinggang'],['两路口','Lianglukou'],['鹅岭','Eling'],['大坪','Daping'],['石油路','Shiyou Road'],['歇台子','Xietaizi'],['石桥铺','Shiqiaopu'],['高庙村','Gaomiaocun'],['马家岩','Majiayan'],['小龙坎','Xiaolongkan'],['沙坪坝','Shapingba'],['杨公桥','Yanggongqiao'],['烈士墓','Martyrs Cemetery'],['磁器口','Ciqikou']]),
     CQ10: SL([['七星岗','Qixinggang'],['大礼堂','Chongqing People\'s Auditorium'],['曾家岩','Zengjiayan'],['鲤鱼池','Liyuchi'],['红土地','Hongtudi']]),
@@ -183,6 +185,7 @@
     IL:  { en: 'Island Line', zh: '港島綫', c: '#007dc5', mode: 'MTR', all: ST.IL },
     ER:  { en: 'East Rail Line', zh: '東鐵綫', c: '#5eb6e4', mode: 'MTR', all: ST.ER },
     TM:  { en: 'Tuen Ma Line', zh: '屯馬綫', c: '#923011', mode: 'MTR', all: ST.TM },
+    AE:  { en: 'Airport Express', zh: '機場快綫', c: '#00888a', mode: 'MTR', all: ST.AE },
     ANY: { en: 'Any MTR line to Central', zh: '', c: '#8a8a99', mode: 'MTR' },
     SF:  { en: 'Star Ferry', zh: '天星小輪', c: '#1d6fb8', mode: 'Ferry' },
     PT:  { en: 'Peak Tram', zh: '山頂纜車', c: '#b04a2e', mode: 'Tram' },
@@ -196,7 +199,7 @@
   };
   var ROUTES = {
     '1:0': [
-      { line: T.IL, board: { en: 'Tin Hau', zh: '天后' }, alt: { en: 'Causeway Bay', zh: '銅鑼灣' }, dir: { en: 'Kennedy Town', zh: '堅尼地城' },
+      { line: T.IL, board: { en: 'Tin Hau', zh: '天后' }, dir: { en: 'Kennedy Town', zh: '堅尼地城' },
         seg: ['Tin Hau', 'Central'], min: '~10 min', alight: { en: 'Central', zh: '中環' },
         exit: { code: 'J2', zh: '堅尼地道 / 花園道', en: 'Peak Tram · Garden Road' }, note: 'Then ~10–15 min on foot to the tram terminus.' },
       { line: T.PT, board: { en: 'Garden Road Terminus', zh: '花園道總站' }, dir: { en: 'The Peak', zh: '山頂' },
@@ -216,7 +219,7 @@
         seg: ['Admiralty', 'Racecourse'], min: '~30 min', alight: { en: 'Racecourse', zh: '馬場' }, note: 'Racecourse Station only runs on race days — check the fixture list.' }
     ],
     '2:0': [
-      { line: T.IL, board: { en: 'Tin Hau', zh: '天后' }, alt: { en: 'Causeway Bay', zh: '銅鑼灣' }, dir: { en: 'Kennedy Town', zh: '堅尼地城' },
+      { line: T.IL, board: { en: 'Tin Hau', zh: '天后' }, dir: { en: 'Kennedy Town', zh: '堅尼地城' },
         seg: ['Tin Hau', 'Central'], min: '~10 min', alight: { en: 'Central', zh: '中環' },
         note: 'At Central follow the 香港站 Hong Kong Station / Tung Chung Line signs (~5–10 min walk through the connection).' },
       { line: T.TC, board: { en: 'Hong Kong', zh: '香港' }, dir: { en: 'Tung Chung', zh: '東涌' },
@@ -233,7 +236,7 @@
         ride: '~25 min', alight: { en: 'Ngong Ping Village', zh: '昂坪市集' } }
     ],
     '3:0': [
-      { line: T.IL, board: { en: 'Tin Hau', zh: '天后' }, alt: { en: 'Causeway Bay', zh: '銅鑼灣' }, dir: { en: 'Kennedy Town', zh: '堅尼地城' },
+      { line: T.IL, board: { en: 'Tin Hau', zh: '天后' }, dir: { en: 'Kennedy Town', zh: '堅尼地城' },
         seg: ['Tin Hau', 'Sheung Wan'], min: '~12 min', alight: { en: 'Sheung Wan', zh: '上環' },
         exit: { code: 'D', zh: '信德中心 / 港澳碼頭', en: 'Shun Tak Centre · Macau Ferry' } },
       { line: T.TJ, board: { en: 'HK–Macau Ferry Terminal', zh: '港澳碼頭' }, dir: { en: 'Macau', zh: '澳門' },
@@ -245,7 +248,7 @@
         alight: { en: 'The Venetian', zh: '威尼斯人' }, note: 'Look for the shuttle with the Venetian name. Free, no ticket.' }
     ],
     '4:0': [
-      { line: T.IL, board: { en: 'Tin Hau', zh: '天后' }, alt: { en: 'Causeway Bay', zh: '銅鑼灣' }, dir: { en: 'Kennedy Town', zh: '堅尼地城' },
+      { line: T.IL, board: { en: 'Tin Hau', zh: '天后' }, dir: { en: 'Kennedy Town', zh: '堅尼地城' },
         seg: ['Tin Hau', 'Admiralty'], min: '~8 min', alight: { en: 'Admiralty', zh: '金鐘' },
         note: 'Change here to the East Rail Line (follow the 東鐵綫 signs).' }
     ],
@@ -325,6 +328,32 @@
         note: 'From Exit 3, ~590 m uphill to the market — search Amap for 董家溪跳蚤市场(五红路店).' }
     ]
   };
+
+/* Getting to the Airbnb on Day 1 — from the airport and from West Kowloon
+     high-speed rail. Both end at Tin Hau Exit A1, ~2 min from the door. */
+  HOME.routes = [
+    { title: 'From Hong Kong Airport (HKG)', legs: [
+      { line: T.AE, board: { en: 'Airport', zh: '機場' }, dir: { en: 'Hong Kong', zh: '香港' },
+        seg: ['Airport', 'Hong Kong'], min: '~24 min', alight: { en: 'Hong Kong', zh: '香港' },
+        note: 'HK$120 adult on Octopus or a contactless card (HK$130 as a ticket), trains about every 10 min. At Hong Kong Station follow the 中環 Central / Island Line signs — it is a ~5–10 min walk through the connection.' },
+      { line: T.IL, board: { en: 'Central', zh: '中環' }, dir: { en: 'Chai Wan', zh: '柴灣' },
+        seg: ['Central', 'Tin Hau'], min: '~8 min', alight: { en: 'Tin Hau', zh: '天后' },
+        exit: { code: 'A1', zh: '英皇道 / 銀幕街', en: 'King\'s Road · Ngan Mok Street' },
+        note: 'Out of Exit A1, walk north up Ngan Mok Street — 27–29 is about 2 minutes from the exit.' }
+    ] },
+    { title: 'From West Kowloon high-speed rail', legs: [
+      { line: T.TM, board: { en: 'Austin', zh: '柯士甸' }, dir: { en: 'Wu Kai Sha', zh: '烏溪沙' },
+        seg: ['Austin', 'Hung Hom'], min: '~5 min', alight: { en: 'Hung Hom', zh: '紅磡' },
+        note: 'From West Kowloon Station arrivals, follow the 柯士甸 Austin Station signs — about a 5-minute underground walk. Change at Hung Hom to the East Rail Line.' },
+      { line: T.ER, board: { en: 'Hung Hom', zh: '紅磡' }, dir: { en: 'Admiralty', zh: '金鐘' },
+        seg: ['Hung Hom', 'Admiralty'], min: '~6 min', alight: { en: 'Admiralty', zh: '金鐘' },
+        note: 'Change here to the Island Line (follow the 港島綫 signs — the platforms are on different levels, allow a few minutes).' },
+      { line: T.IL, board: { en: 'Admiralty', zh: '金鐘' }, dir: { en: 'Chai Wan', zh: '柴灣' },
+        seg: ['Admiralty', 'Tin Hau'], min: '~6 min', alight: { en: 'Tin Hau', zh: '天后' },
+        exit: { code: 'A1', zh: '英皇道 / 銀幕街', en: 'King\'s Road · Ngan Mok Street' },
+        note: 'Out of Exit A1, walk north up Ngan Mok Street — 27–29 is about 2 minutes from the exit.' }
+    ] }
+  ];
 
   var HOUSE_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>';
 
@@ -453,7 +482,7 @@
   }
 
   /* Collapsible: the summary row says which lines, from where to where; open for the steps. */
-  function routeCard(legs) {
+  function routeCard(legs, title) {
     var fold = el('details', 'rt-fold');
     var sum = el('summary', 'rt-sum');
     var pills = el('span', 'rt-sum-pills');
@@ -464,9 +493,11 @@
     });
     sum.appendChild(pills);
     var first = legs[0], last = legs[legs.length - 1];
-    var route = (first.board ? first.board.en : '') + (first.board ? ' → ' : '→ ') + (last.alight ? last.alight.en : '');
+    var route = title || ((first.board ? first.board.en : '') + (first.board ? ' → ' : '→ ') + (last.alight ? last.alight.en : ''));
     var meta = '';
-    if (legs.length === 1) {
+    if (title) {
+      meta = (first.board ? first.board.en : '') + ' → ' + (last.alight ? last.alight.en : '') + ' · ' + legs.length + ' legs';
+    } else if (legs.length === 1) {
       var st = legStops(first);
       meta = st ? (st.length - 1) + ' stop' + (st.length === 2 ? '' : 's') + (first.min ? ' · ' + first.min : '') : (first.ride || '');
     } else {
@@ -527,6 +558,9 @@
       if (h.tag) hname.appendChild(el('small', null, h.tag));
       hb.appendChild(hname);
       hb.appendChild(el('div', 'dm-how', h.how));
+      if (h.routes && wrap.getAttribute('data-day') === '1') {
+        h.routes.forEach(function (r) { hb.appendChild(routeCard(r.legs, r.title)); });
+      }
       h.li.appendChild(hb);
       list.appendChild(h.li);
     });
@@ -632,7 +666,8 @@
 
     homes.forEach(function (h, k) {
       if (!h.ll) return;
-      h.li.addEventListener('click', function () {
+      h.li.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.rt-fold')) return;
         select('home' + k, true);
         mapDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
