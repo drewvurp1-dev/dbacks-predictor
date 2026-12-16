@@ -18,7 +18,7 @@
      (check in Dec 24, out Dec 28). Drew OK'd publishing the exact address on
      Dec 16, 2026 — still no unit number. ~2 min walk from Tin Hau Exit A1. */
   var HOME = { n: 'Airbnb — 27–29 Ngan Mok St', tag: 'Causeway Bay · Tin Hau', ll: [22.2841, 114.1922], mode: 'metro',
-    how: 'Your base Dec 24–28 at 27–29 Ngan Mok Street (銀幕街27至29號), Causeway Bay. Nearest MTR is Tin Hau (Island Line), Exit A1 on King\'s Road — about a 2-minute walk north up Ngan Mok Street.' };
+    how: 'Your base Dec 24–28 (check-in Thu Dec 24 from 3:00 PM, check-out Mon Dec 28 by 11:00 AM) at 27–29 Ngan Mok Street (銅鑼灣銀幕街27-29號), Causeway Bay. Nearest MTR is Tin Hau (Island Line), Exit A1 on King\'s Road — about a 2-minute walk north up Ngan Mok Street.' };
 
   /* Sheraton Guilin Hotel, on the Li River downtown (check in Dec 28, out Dec 30). Pin approximate. */
   var GL_HOTEL = { n: 'Sheraton Guilin Hotel', tag: 'Downtown · Li River', ll: [25.2695, 110.2985], mode: 'didi',
@@ -69,7 +69,7 @@
     ] },
     /* Day 4 has two maps: the Hong Kong morning ('4') and the Guilin evening ('4b'). */
     4: { color: HK, home: { n: 'Airbnb check-out', tag: '27–29 Ngan Mok St · Dec 28', ll: HOME.ll, mode: 'metro',
-      how: 'Check out with all bags. Aim to reach West Kowloon Station about 90 min before the train (arrive early for mainland immigration).' }, stops: [
+      how: 'Check out by 11:00 AM with all bags. Aim to reach West Kowloon Station about 90 min before the train (arrive early for mainland immigration).' }, stops: [
       { n: 'Admiralty', tag: 'Change to East Rail', ll: [22.2788, 114.1655], mode: 'metro',
         how: 'Island Line from Tin Hau (Exit A1 is ~2 min from the door) toward Kennedy Town. Then follow the 東鐵綫 East Rail Line signs.' },
       { n: 'Hung Hom', tag: 'Change to Tuen Ma', ll: [22.3029, 114.1820], mode: 'metro',
