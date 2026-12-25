@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hk-trip-v82';
+const CACHE_NAME = 'hk-trip-v83';
 const ASSETS = [
   './',
   './index.html',
@@ -37,10 +37,10 @@ const ASSETS = [
   './assets/shell.js?v=29',
   './assets/leaflet/leaflet.css?v=1',
   './assets/leaflet/leaflet.js?v=1',
-  './assets/daymap.css?v=12',
+  './assets/daymap.css?v=13',
   './assets/hkgboard.css?v=1',
   './assets/hkgboard.js?v=2',
-  './assets/daymap.js?v=16',
+  './assets/daymap.js?v=17',
   './assets/Textile.ttf',
   './assets/Yabatzoe.otf',
   './assets/Neon.ttf',
