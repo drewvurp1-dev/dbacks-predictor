@@ -122,7 +122,9 @@
       { n: 'Shancheng Alley', tag: 'Walking route start · option', opt: true, ll: [29.5518, 106.5683], mode: 'metro',
         how: 'Line 1 from Chaotianmen two stops to Jiaochangkou, then a short walk (confirm the lane entrance in Amap). Start of the optional old-town walking route: Shancheng Alley → Shibati → Jiefangbei → Baixiangju → Cableway → Daijia Alley → Hongyadong → Qiansimen Bridge.' },
       { n: 'Hongyadong', tag: 'On foot this time', ll: [29.5622, 106.5779], mode: 'metro',
-        how: 'Line 2 to Linjiangmen (临江门站), Exit 2 — via Line 1 to Jiaochangkou from Raffles City — or just walk (~25 min). Walk it top to bottom, then stay for the lights at dusk.' }
+        how: 'Line 2 to Linjiangmen (临江门站), Exit 2 — via Line 1 to Jiaochangkou from Raffles City — or just walk (~25 min). Walk it top to bottom, then stay for the lights at dusk.' },
+      { n: 'Deyi World', tag: '得意世界 · cyberpunk neon', ll: [29.5537, 106.5748], mode: 'metro',
+        how: 'From Hongyadong: Line 2 from Linjiangmen one stop to Jiaochangkou (较场口站), Exit 9 onto the lower square (~100 m) — or walk ~10–15 min. Arrive ~19:30–20:00 when the neon is fully on; 30–60 min. Pin is approximate — confirm in Amap (较场口88号 得意世界).' }
     ] },
     9: { color: CQ, home: CQ_HOTEL, stops: [
       { n: 'Chongqing Zoo', ll: [29.5060, 106.5160], mode: 'metro',
@@ -292,6 +294,12 @@
       { line: T.CQ2, board: { en: 'Jiaochangkou', zh: '较场口' }, dir: { en: 'Yudong', zh: '鱼洞' },
         seg: ['Jiaochangkou', 'Linjiangmen'], min: '~3 min', alight: { en: 'Linjiangmen', zh: '临江门' },
         exit: { code: '2', zh: '洪崖洞', en: 'Hongyadong' } }
+    ],
+    '8:3': [
+      { line: T.CQ2, board: { en: 'Linjiangmen', zh: '临江门' }, dir: { en: 'Jiaochangkou', zh: '较场口' },
+        seg: ['Linjiangmen', 'Jiaochangkou'], min: '~3 min', alight: { en: 'Jiaochangkou', zh: '较场口' },
+        exit: { code: '9', zh: '得意世界', en: 'Deyi World' },
+        note: 'Exit 9 opens onto the lower square, ~100 m from 88 Jiaochangkou. Or walk from Hongyadong in ~10–15 min. DiDi: 较场口88号 得意世界.' }
     ],
     '9:0': [
       { line: T.CQ1, board: { en: 'Chaotianmen', zh: '朝天门' }, dir: { en: 'Bishan', zh: '璧山' },
