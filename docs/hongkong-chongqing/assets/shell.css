@@ -651,13 +651,13 @@ body.at-hero .heronav { opacity: 1; visibility: visible; }
 .fx-fab {
   position: fixed;
   right: max(16px, calc(50% - var(--maxw) / 2 + 16px));
-  bottom: calc(var(--daynav-h) + 16px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--daynav-h) + 6px + env(safe-area-inset-bottom, 0px));
   z-index: 65;
   width: 54px; height: 54px;
   border-radius: 50%;
   border: 1px solid rgba(255,255,255,0.25);
-  background: var(--accent);
-  color: #171410;
+  background: #86681a;
+  color: #ffffff;
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 800;
@@ -672,7 +672,7 @@ body.at-hero .heronav { opacity: 1; visibility: visible; }
 .fx-panel {
   position: fixed;
   right: max(16px, calc(50% - var(--maxw) / 2 + 16px));
-  bottom: calc(var(--daynav-h) + 82px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--daynav-h) + 72px + env(safe-area-inset-bottom, 0px));
   z-index: 66;
   width: min(336px, calc(100vw - 32px));
   background: var(--surface);
