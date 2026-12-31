@@ -781,7 +781,11 @@
       var colour = t.colour || t.color || '';
       var key = name + '|' + colour;
       if (!groups[key]) { groups[key] = { name: name, colour: colour, paths: [] }; order.push(key); }
-      groups[key].paths.push(w.geometry.map(function (g) { return [r5(g.lat), r5(g.lon)]; }));
+      /* Overpass can return null geometry entries for nodes it couldn't resolve —
+         drop those points (and the whole path if fewer than two survive). */
+      var path = w.geometry.filter(function (g) { return g && isFinite(g.lat) && isFinite(g.lon); })
+        .map(function (g) { return [r5(g.lat), r5(g.lon)]; });
+      if (path.length > 1) groups[key].paths.push(path);
     });
     return order.map(function (k) { return groups[k]; });
   }
@@ -789,7 +793,7 @@
   function parseStations(json) {
     var out = [], seen = {};
     (json.elements || []).forEach(function (e) {
-      if (e.type !== 'node' || !e.tags || !e.tags.name) return;
+      if (e.type !== 'node' || !e.tags || !e.tags.name || !isFinite(e.lat) || !isFinite(e.lon)) return;
       var key = e.tags.name + '|' + e.lat.toFixed(4) + '|' + e.lon.toFixed(4);
       if (seen[key]) return;
       seen[key] = 1;
